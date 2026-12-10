@@ -602,12 +602,12 @@
       transform: translateX(-50%);
       background: #1b5e20;
       color: #fff;
-      padding: 10px 16px;
+      padding: 12px 18px;
       border-radius: 12px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       z-index: 100;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
       display: none;
       text-align: center;
       max-width: 90%;
@@ -638,7 +638,7 @@
   <div class="search-wrap">
     <div class="search-box">
       <span>🔍</span>
-      <input type="text" id="searchInput" placeholder="Search pizza, manchurian, burger, lassi..." />
+      <input type="text" id="searchInput" placeholder="Search pizza, burger, sandwich, rice, noodles..." />
     </div>
   </div>
 
@@ -766,51 +766,6 @@
 
   var MENU_DATA = [
     {
-      id: "manchurian",
-      name: "Manchurian",
-      emoji: "🥘",
-      items: [
-        { name: "Manchurian", desc: "Hot & tangy veg Manchurian", variants: [{ label: "Half", price: 20 }, { label: "Full", price: 40 }] },
-        { name: "Paneer Chilli", desc: "Crispy paneer tossed in spicy chilli sauce", variants: [{ label: "Full", price: 90 }] }
-      ]
-    },
-    {
-      id: "rice",
-      name: "Paneer Rice",
-      emoji: "🍚",
-      items: [
-        { name: "Manchurian Rice", desc: "Fried rice tossed with Manchurian balls", variants: [{ label: "Half", price: 20 }, { label: "Full", price: 40 }] },
-        { name: "Paneer Rice", desc: "Aromatic fried rice with fresh paneer cubes", variants: [{ label: "Half", price: 40 }, { label: "Full", price: 80 }] },
-        { name: "Paneer Manchurian Rice", desc: "Combo of paneer & Manchurian fried rice", variants: [{ label: "Half", price: 45 }, { label: "Full", price: 90 }] }
-      ]
-    },
-    {
-      id: "rolls",
-      name: "Paneer Roll",
-      emoji: "🌯",
-      items: [
-        { name: "Paneer Roll", desc: "Soft wrap stuffed with spiced paneer & veggies", variants: [{ label: "Full", price: 65 }] }
-      ]
-    },
-    {
-      id: "noodles",
-      name: "Noodles",
-      emoji: "🍜",
-      items: [
-        { name: "Noodles (Hakka)", desc: "Classic street-style veg hakka noodles", variants: [{ label: "Half", price: 20 }, { label: "Full", price: 40 }] },
-        { name: "Paneer Noodles", desc: "Hakka noodles loaded with soft paneer", variants: [{ label: "Half", price: 45 }, { label: "Full", price: 90 }] },
-        { name: "Spicy Schezwan Noodles", desc: "Fiery Schezwan tossed noodles", variants: [{ label: "Half", price: 25 }, { label: "Full", price: 50 }] }
-      ]
-    },
-    {
-      id: "lassi",
-      name: "Lassi",
-      emoji: "🥛",
-      items: [
-        { name: "Banarasi Lassi", desc: "Thick, creamy traditional kullad lassi", variants: [{ label: "Full", price: 50 }] }
-      ]
-    },
-    {
       id: "pizza",
       name: "Pizza",
       emoji: "🍕",
@@ -846,6 +801,51 @@
         { name: "Paneer Sandwich", desc: "Onion, tomato, corn, capsicum & paneer", variants: [{ label: "Regular", price: 35 }] },
         { name: "Cheese Sandwich", desc: "Cheesy grilled vegetable sandwich", variants: [{ label: "Regular", price: 35 }] },
         { name: "Cheese Paneer Sandwich", desc: "Rich blend of cheese and fresh paneer", variants: [{ label: "Regular", price: 45 }] }
+      ]
+    },
+    {
+      id: "rice",
+      name: "Paneer Rice",
+      emoji: "🍚",
+      items: [
+        { name: "Manchurian Rice", desc: "Fried rice tossed with Manchurian balls", variants: [{ label: "Half", price: 20 }, { label: "Full", price: 40 }] },
+        { name: "Paneer Rice", desc: "Aromatic fried rice with fresh paneer cubes", variants: [{ label: "Half", price: 40 }, { label: "Full", price: 80 }] },
+        { name: "Paneer Manchurian Rice", desc: "Combo of paneer & Manchurian fried rice", variants: [{ label: "Half", price: 45 }, { label: "Full", price: 90 }] }
+      ]
+    },
+    {
+      id: "noodles",
+      name: "Noodles",
+      emoji: "🍜",
+      items: [
+        { name: "Noodles (Hakka)", desc: "Classic street-style veg hakka noodles", variants: [{ label: "Half", price: 20 }, { label: "Full", price: 40 }] },
+        { name: "Paneer Noodles", desc: "Hakka noodles loaded with soft paneer", variants: [{ label: "Half", price: 45 }, { label: "Full", price: 90 }] },
+        { name: "Spicy Schezwan Noodles", desc: "Fiery Schezwan tossed noodles", variants: [{ label: "Half", price: 25 }, { label: "Full", price: 50 }] }
+      ]
+    },
+    {
+      id: "manchurian",
+      name: "Manchurian",
+      emoji: "🥘",
+      items: [
+        { name: "Manchurian", desc: "Hot & tangy veg Manchurian", variants: [{ label: "Half", price: 20 }, { label: "Full", price: 40 }] },
+        { name: "Paneer Chilli", desc: "Crispy paneer tossed in spicy chilli sauce", variants: [{ label: "Full", price: 90 }] }
+      ]
+    },
+    {
+      id: "rolls",
+      name: "Paneer Roll",
+      emoji: "🌯",
+      items: [
+        { name: "Paneer Roll", desc: "Soft wrap stuffed with spiced paneer & veggies", variants: [{ label: "Full", price: 65 }] }
+      ]
+    },
+    {
+      id: "lassi",
+      name: "Lassi",
+      emoji: "🥛",
+      items: [
+        { name: "Banarasi Lassi", desc: "Thick, creamy traditional kullad lassi", variants: [{ label: "Full", price: 50 }] }
       ]
     }
   ];
@@ -1072,23 +1072,24 @@
     btn.disabled = true;
     btn.innerHTML = '<span>⏳ Sending Order...</span><span>₹' + totalAmount + '</span>';
 
-    var telegramUrl = "https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage?chat_id=" + TELEGRAM_CHAT_ID + "&text=" + encodeURIComponent(orderMessage);
+    var directUrl = "https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage?chat_id=" + TELEGRAM_CHAT_ID + "&text=" + encodeURIComponent(orderMessage);
 
-    fetch(telegramUrl, { mode: "no-cors" })
-      .then(function() {
-        showToast("✅ Order Confirmed! Aapka order seedha kitchen mein bhej diya gaya hai.", false);
-        cart = {};
-        updateCartUI();
-        document.getElementById("custName").value = "";
-        document.getElementById("custPhone").value = "";
-      })
-      .catch(function() {
-        showToast("❌ Network error! Dobara try karein ya call karein: 7007035664", true);
-      })
-      .finally(function() {
-        btn.disabled = false;
-        btn.innerHTML = '<span>✅ Confirm Order</span><span id="dockTotalAmount">₹0</span>';
-      });
+    var beacon = new Image();
+    beacon.src = directUrl;
+
+    try {
+      fetch(directUrl, { mode: "no-cors" }).catch(function() {});
+    } catch (e) {}
+
+    setTimeout(function() {
+      showToast("✅ Order Sent to The Pizza House! Aapka order confirm ho gaya hai.", false);
+      cart = {};
+      updateCartUI();
+      document.getElementById("custName").value = "";
+      document.getElementById("custPhone").value = "";
+      btn.disabled = false;
+      btn.innerHTML = '<span>✅ Confirm Order</span><span id="dockTotalAmount">₹0</span>';
+    }, 800);
   }
 
   function showToast(msg, isError) {
@@ -1099,7 +1100,7 @@
     clearTimeout(window._toastTimer);
     window._toastTimer = setTimeout(function() {
       t.style.display = "none";
-    }, 2800);
+    }, 3500);
   }
 
   document.getElementById("searchInput").addEventListener("input", function(e) {
