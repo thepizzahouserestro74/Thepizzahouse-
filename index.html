@@ -98,6 +98,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 20px;
     }
     .chef-avatar img {
       width: 100%;
@@ -680,7 +681,7 @@
     <button type="button" class="icon-btn" id="menuToggleBtn">☰</button>
     <div class="brand-center">
       <div class="chef-avatar" id="topAvatarBox">
-        <img src="owner.png" alt="Owner" onerror="if(this.src.indexOf('owner.png')!==-1){this.src='owner.jpg';}else{this.parentElement.innerHTML='<span style=font-size:20px>👨‍🍳</span>';}" />
+        <img id="topOwnerImg" src="owner.png" alt="Owner" />
       </div>
       <div class="brand-info">
         <div class="greeting">Hi, Pizza Lover! 🍕</div>
@@ -708,7 +709,7 @@
       <div class="hero-quote">Aapka Pyaar, Hamara Swaad.<br>Dil Se Shukriya!</div>
       <a href="tel:7007035664" class="hero-call">📞 Call Now: 70070 35664</a>
     </div>
-    <img src="owner.png" alt="Owner" class="hero-owner-photo" onerror="if(this.src.indexOf('owner.png')!==-1){this.src='owner.jpg';}else{this.style.display='none';document.getElementById('heroStickerFallback').style.display='block';}" />
+    <img id="heroOwnerImg" src="owner.png" alt="Owner" class="hero-owner-photo" />
     <div id="heroStickerFallback" class="hero-fallback-sticker"></div>
   </section>
 
@@ -770,4 +771,13 @@
           <button type="button" class="round-plus" data-name="Paneer Sandwich" data-variant="Regular" data-price="35">+</button>
         </div>
       </div>
-    </di
+    </div>
+  </section>
+
+  <section class="promo-strip">
+    <div>
+      <span class="promo-pill">SABSE BEST PLAN</span>
+      <h4>AAJ PIZZA HOUSE CHALEIN!</h4>
+      <p>Doston ko call karo, ready ho jao! Garam slice aur doston ki baatein wait nahi karti!</p>
+    </div>
+ 
