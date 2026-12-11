@@ -95,6 +95,9 @@
       background: #fff6ea;
       overflow: hidden;
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .chef-avatar img {
       width: 100%;
@@ -148,7 +151,7 @@
       position: relative;
       overflow: hidden;
       box-shadow: 0 6px 18px rgba(142, 17, 13, 0.22);
-      min-height: 132px;
+      min-height: 136px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -160,14 +163,25 @@
     }
     .hero-owner-photo {
       position: absolute;
-      right: 4px;
+      right: 6px;
       bottom: 0;
-      height: 124px;
+      height: 128px;
       width: auto;
       object-fit: contain;
       z-index: 1;
       pointer-events: none;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+    }
+    .hero-fallback-sticker {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 96px;
+      height: 96px;
+      z-index: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+      display: none;
     }
     .hero-title {
       font-size: 20px;
@@ -231,8 +245,8 @@
       display: none;
     }
     .cat-card {
-      min-width: 70px;
-      background: #fff;
+      min-width: 72px;
+      background: #ffffff;
       border: 1.5px solid var(--border-soft);
       border-radius: 12px;
       padding: 6px 5px;
@@ -244,21 +258,23 @@
     }
     .cat-card.active {
       border-color: var(--primary-red);
-      background: #fff3f2;
+      background: #fff6f5;
       transform: translateY(-2px);
     }
-    .cat-img-box {
-      width: 42px;
-      height: 42px;
+    .cat-sticker-box {
+      width: 48px;
+      height: 48px;
       margin: 0 auto 4px;
       border-radius: 10px;
-      overflow: hidden;
-      background: #fbf6ef;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .cat-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .cat-sticker-box svg {
+      width: 44px;
+      height: 44px;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.14));
     }
     .cat-name {
       font-size: 10px;
@@ -309,13 +325,22 @@
       border-bottom: none;
       padding-bottom: 2px;
     }
-    .item-thumb {
-      width: 42px;
-      height: 42px;
-      border-radius: 9px;
-      object-fit: cover;
+    .item-sticker-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: #ffffff;
       flex-shrink: 0;
       border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+    }
+    .item-sticker-wrap svg {
+      width: 42px;
+      height: 42px;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.14));
     }
     .item-details {
       flex: 1;
@@ -389,7 +414,7 @@
       gap: 7px;
     }
     .pop-card {
-      background: #fff;
+      background: #ffffff;
       border-radius: 12px;
       padding: 7px;
       border: 1px solid var(--border-soft);
@@ -409,12 +434,20 @@
       width: fit-content;
       margin-bottom: 4px;
     }
-    .pop-photo {
+    .pop-sticker-box {
       width: 100%;
-      height: 54px;
+      height: 62px;
       border-radius: 8px;
-      object-fit: cover;
+      background: #ffffff;
       margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pop-sticker-box svg {
+      width: 56px;
+      height: 56px;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.15));
     }
     .pop-name {
       font-size: 10.5px;
@@ -646,8 +679,8 @@
   <header class="top-header">
     <button type="button" class="icon-btn" id="menuToggleBtn">☰</button>
     <div class="brand-center">
-      <div class="chef-avatar">
-        <img src="owner.png" alt="Owner" onerror="this.style.display='none'" />
+      <div class="chef-avatar" id="topAvatarBox">
+        <img src="owner.png" alt="Owner" onerror="if(this.src.indexOf('owner.png')!==-1){this.src='owner.jpg';}else{this.parentElement.innerHTML='<span style=font-size:20px>👨‍🍳</span>';}" />
       </div>
       <div class="brand-info">
         <div class="greeting">Hi, Pizza Lover! 🍕</div>
@@ -675,7 +708,8 @@
       <div class="hero-quote">Aapka Pyaar, Hamara Swaad.<br>Dil Se Shukriya!</div>
       <a href="tel:7007035664" class="hero-call">📞 Call Now: 70070 35664</a>
     </div>
-    <img src="owner.png" alt="The Pizza House Owner" class="hero-owner-photo" onerror="this.style.display='none'" />
+    <img src="owner.png" alt="Owner" class="hero-owner-photo" onerror="if(this.src.indexOf('owner.png')!==-1){this.src='owner.jpg';}else{this.style.display='none';document.getElementById('heroStickerFallback').style.display='block';}" />
+    <div id="heroStickerFallback" class="hero-fallback-sticker"></div>
   </section>
 
   <div class="section-label-row">
@@ -686,7 +720,7 @@
 
   <section class="category-drawer" id="categoryDrawer">
     <div class="drawer-header">
-      <h3 id="drawerTitle">📋 Complete Menu Card</h3>
+      <h3 id="drawerTitle">Complete Menu Card</h3>
       <button type="button" class="close-drawer" id="showAllBtn">Show All</button>
     </div>
     <div id="drawerItemsList"></div>
@@ -701,7 +735,7 @@
       <div class="pop-card">
         <div>
           <span class="pop-tag">BESTSELLER</span>
-          <img class="pop-photo" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80" alt="Farmhouse Pizza" />
+          <div class="pop-sticker-box" data-sticker="pizza_farmhouse"></div>
           <div class="pop-name">Farmhouse Pizza</div>
           <div class="pop-sub">Fresh paneer, capsicum, tomatoes, onion & corn</div>
         </div>
@@ -714,7 +748,7 @@
       <div class="pop-card">
         <div>
           <span class="pop-tag">POPULAR</span>
-          <img class="pop-photo" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80" alt="Paneer Tikki Burger" />
+          <div class="pop-sticker-box" data-sticker="burger_paneer_tikki"></div>
           <div class="pop-name">Paneer Tikki Burger</div>
           <div class="pop-sub">Crispy patty, paneer slice, onion & tandoori mayo</div>
         </div>
@@ -727,7 +761,7 @@
       <div class="pop-card">
         <div>
           <span class="pop-tag">POPULAR</span>
-          <img class="pop-photo" src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=300&q=80" alt="Paneer Sandwich" />
+          <div class="pop-sticker-box" data-sticker="sandwich_paneer"></div>
           <div class="pop-name">Paneer Sandwich</div>
           <div class="pop-sub">Onion, tomato, corn, capsicum & paneer</div>
         </div>
@@ -736,448 +770,4 @@
           <button type="button" class="round-plus" data-name="Paneer Sandwich" data-variant="Regular" data-price="35">+</button>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="promo-strip">
-    <div>
-      <span class="promo-pill">SABSE BEST PLAN</span>
-      <h4>AAJ PIZZA HOUSE CHALEIN!</h4>
-      <p>Doston ko call karo, ready ho jao! Garam slice aur doston ki baatein wait nahi karti!</p>
-    </div>
-    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=140&q=80" alt="Pizza" style="width:46px;height:46px;border-radius:10px;object-fit:cover;" />
-  </section>
-
-  <section class="outlets-strip">
-    <div class="outlet-box">
-      <strong>🏪 Outlet 1: Dohari</strong>
-      <span>Dohari Jamalpur Mirzapur</span>
-    </div>
-    <div class="outlet-box">
-      <strong>🏪 Outlet 2: Baburi</strong>
-      <span>Near Indian Gas, Baburi Chandauli • 7683026299</span>
-    </div>
-  </section>
-</div>
-
-<div class="checkout-dock">
-  <div class="cart-summary-bar">
-    <div class="cart-items-preview" id="cartSummaryText">
-      🛒 Cart empty — <span>Tap any item above to add</span>
-    </div>
-    <button type="button" class="view-cart-btn" id="editCartBtn">Edit Items (<span id="dockItemCount">0</span>)</button>
-  </div>
-
-  <div class="customer-inputs">
-    <input type="text" id="custName" placeholder="Aapka Naam (Customer Name)" />
-    <input type="tel" id="custPhone" maxlength="10" placeholder="Mobile Number (10 digit)" />
-  </div>
-
-  <button type="button" class="confirm-order-btn" id="confirmBtn">
-    <span id="confirmBtnLabel">✅ Confirm Order</span>
-    <span id="dockTotalAmount">₹0</span>
-  </button>
-</div>
-
-<div class="modal-backdrop" id="cartModal">
-  <div class="cart-sheet">
-    <div class="drawer-header">
-      <h3>🛍️ Added Items in Cart</h3>
-      <button type="button" class="close-drawer" id="closeModalBtn">✕ Close</button>
-    </div>
-    <div id="cartModalList"></div>
-  </div>
-</div>
-
-<script>
-  var TELEGRAM_BOT_TOKEN = "9257823671:AAF1uRx8QGALH-DTSCxdTgzucZ3bh00wrbg";
-  var TELEGRAM_CHAT_ID = "8300323236";
-
-  var MENU_DATA = [
-    {
-      id: "pizza",
-      name: "Pizza",
-      img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=200&q=80",
-      items: [
-        { name: "Corn Pizza", desc: "Topping: Sweet Corn & Mozzarella Cheese", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 130 }] },
-        { name: "Mix Veg Pizza", desc: "Onion, Tomato, Capsicum, Sweet Corn", img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 130 }] },
-        { name: "Corn & Paneer Pizza", desc: "Loaded with Sweet Corn & Fresh Paneer", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 150 }] },
-        { name: "Farmhouse Pizza", desc: "Onion, Tomato, Capsicum, Corn & Paneer", img: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 150 }] },
-        { name: "Mexican Spicy Pizza", desc: "Onion, Tomato, Capsicum, Corn, Jalapeno & Olives", img: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 150 }] },
-        { name: "Veggie Supreme (All-in-One) Pizza", desc: "Onion, Tomato, Capsicum, Corn, Jalapeno, Black Olives & Paneer", img: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 170 }] }
-      ]
-    },
-    {
-      id: "burger",
-      name: "Burger",
-      img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=200&q=80",
-      items: [
-        { name: "Veg Burger (Aloo Masala)", desc: "Classic spiced aloo masala burger", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 30 }] },
-        { name: "Tikki Burger", desc: "Crispy veg tikki with fresh veggies & sauces", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 45 }] },
-        { name: "Paneer Burger", desc: "Soft paneer patty burger", img: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 45 }] },
-        { name: "Cheese Burger", desc: "Loaded with melted cheese slice", img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 45 }] },
-        { name: "Paneer Tikki Burger", desc: "Crispy patty, paneer slice, onion, tomato & tandoori mayo", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 55 }] },
-        { name: "Cheese Tikki Burger", desc: "Crispy tikki with extra cheese", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 60 }] },
-        { name: "Cheese Paneer Tikki Burger", desc: "Double delight of cheese & paneer tikki", img: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 65 }] }
-      ]
-    },
-    {
-      id: "sandwich",
-      name: "Sandwich",
-      img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=200&q=80",
-      items: [
-        { name: "Toast Sandwich", desc: "Crispy toasted veggie sandwich", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 20 }] },
-        { name: "Paneer Sandwich", desc: "Onion, tomato, corn, capsicum & paneer", img: "https://images.unsplash.com/photo-1539252554453-80ab65ce3586?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 35 }] },
-        { name: "Cheese Sandwich", desc: "Cheesy grilled vegetable sandwich", img: "https://images.unsplash.com/photo-1528736235302-52922df5c122?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 35 }] },
-        { name: "Cheese Paneer Sandwich", desc: "Rich blend of cheese and fresh paneer", img: "https://images.unsplash.com/photo-1539252554453-80ab65ce3586?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Regular", price: 45 }] }
-      ]
-    },
-    {
-      id: "rice",
-      name: "Paneer Rice",
-      img: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=200&q=80",
-      items: [
-        { name: "Manchurian Rice", desc: "Fried rice tossed with Manchurian balls", img: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Half", price: 20 }, { label: "Full", price: 40 }] },
-        { name: "Paneer Rice", desc: "Aromatic fried rice with fresh paneer cubes", img: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Half", price: 40 }, { label: "Full", price: 80 }] },
-        { name: "Paneer Manchurian Rice", desc: "Combo of paneer & Manchurian fried rice", img: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Half", price: 45 }, { label: "Full", price: 90 }] }
-      ]
-    },
-    {
-      id: "noodles",
-      name: "Noodles",
-      img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=200&q=80",
-      items: [
-        { name: "Noodles (Hakka)", desc: "Classic street-style veg hakka noodles", img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Half", price: 20 }, { label: "Full", price: 40 }] },
-        { name: "Paneer Noodles", desc: "Hakka noodles loaded with soft paneer", img: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Half", price: 45 }, { label: "Full", price: 90 }] },
-        { name: "Spicy Schezwan Noodles", desc: "Fiery Schezwan tossed noodles", img: "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Half", price: 25 }, { label: "Full", price: 50 }] }
-      ]
-    },
-    {
-      id: "manchurian",
-      name: "Manchurian",
-      img: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=200&q=80",
-      items: [
-        { name: "Manchurian", desc: "Hot & tangy veg Manchurian", img: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Half", price: 20 }, { label: "Full", price: 40 }] },
-        { name: "Paneer Chilli", desc: "Crispy paneer tossed in spicy chilli sauce", img: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Full", price: 90 }] }
-      ]
-    },
-    {
-      id: "rolls",
-      name: "Paneer Roll",
-      img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=200&q=80",
-      items: [
-        { name: "Paneer Roll", desc: "Soft wrap stuffed with spiced paneer & veggies", img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Full", price: 65 }] }
-      ]
-    },
-    {
-      id: "lassi",
-      name: "Lassi",
-      img: "https://images.unsplash.com/photo-1553787499-6f9133860278?auto=format&fit=crop&w=200&q=80",
-      items: [
-        { name: "Banarasi Lassi", desc: "Thick, creamy traditional kullad lassi", img: "https://images.unsplash.com/photo-1553787499-6f9133860278?auto=format&fit=crop&w=200&q=80", variants: [{ label: "Full", price: 50 }] }
-      ]
-    }
-  ];
-
-  var cart = {};
-  var activeCategoryId = "all";
-  var isSendingOrder = false;
-
-  function renderCategories() {
-    var strip = document.getElementById("categoryStrip");
-    strip.innerHTML = "";
-    MENU_DATA.forEach(function(cat) {
-      var card = document.createElement("div");
-      card.className = "cat-card" + (activeCategoryId === cat.id ? " active" : "");
-      card.innerHTML = '<div class="cat-img-box"><img src="' + cat.img + '" alt="' + cat.name + '" /></div><div class="cat-name">' + cat.name + '</div>';
-      card.addEventListener("click", function() {
-        if (activeCategoryId === cat.id) {
-          openAllMenu();
-        } else {
-          activeCategoryId = cat.id;
-          renderCategories();
-          document.getElementById("drawerTitle").innerText = cat.name + " Menu";
-          renderItemsIntoDrawer(cat.items);
-        }
-      });
-      strip.appendChild(card);
-    });
-  }
-
-  function openAllMenu() {
-    activeCategoryId = "all";
-    renderCategories();
-    var allItems = [];
-    MENU_DATA.forEach(function(c) {
-      allItems = allItems.concat(c.items);
-    });
-    document.getElementById("drawerTitle").innerText = "Complete Menu Card";
-    renderItemsIntoDrawer(allItems);
-  }
-
-  function renderItemsIntoDrawer(items) {
-    var list = document.getElementById("drawerItemsList");
-    list.innerHTML = "";
-    if (!items.length) {
-      list.innerHTML = '<p style="font-size:11px;color:#777;padding:8px 0;">Koi item nahi mila.</p>';
-      return;
-    }
-    items.forEach(function(item) {
-      var row = document.createElement("div");
-      row.className = "menu-item-row";
-
-      var thumb = document.createElement("img");
-      thumb.className = "item-thumb";
-      thumb.src = item.img;
-      thumb.alt = item.name;
-
-      var details = document.createElement("div");
-      details.className = "item-details";
-      details.innerHTML = '<div class="item-title">' + item.name + '</div><div class="item-desc">' + item.desc + '</div>';
-
-      var actions = document.createElement("div");
-      actions.className = "item-actions";
-      var vGroup = document.createElement("div");
-      vGroup.className = "variant-group";
-
-      item.variants.forEach(function(v) {
-        var key = item.name + "|" + v.label;
-        var qty = cart[key] ? cart[key].qty : 0;
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "add-pill" + (qty > 0 ? " has-qty" : "");
-        btn.innerText = v.label + " ₹" + v.price + (qty > 0 ? " (" + qty + ")" : " + Add");
-        btn.addEventListener("click", function() {
-          addToCart(item.name, v.label, v.price);
-        });
-        vGroup.appendChild(btn);
-      });
-
-      actions.appendChild(vGroup);
-      row.appendChild(thumb);
-      row.appendChild(details);
-      row.appendChild(actions);
-      list.appendChild(row);
-    });
-  }
-
-  function addToCart(name, variant, price) {
-    var key = name + "|" + variant;
-    if (!cart[key]) {
-      cart[key] = { name: name, variant: variant, price: price, qty: 1 };
-    } else {
-      cart[key].qty += 1;
-    }
-    updateCartUI();
-    showToast("Added: " + name + " (" + variant + ") - ₹" + price, false);
-  }
-
-  function changeQty(key, delta) {
-    if (!cart[key]) return;
-    cart[key].qty += delta;
-    if (cart[key].qty <= 0) {
-      delete cart[key];
-    }
-    updateCartUI();
-    renderCartModal();
-  }
-
-  function updateCartUI() {
-    var keys = Object.keys(cart);
-    var totalQty = 0;
-    var totalPrice = 0;
-    var parts = [];
-
-    keys.forEach(function(k) {
-      var item = cart[k];
-      totalQty += item.qty;
-      totalPrice += item.price * item.qty;
-      parts.push(item.name + " (" + item.variant + ") ×" + item.qty);
-    });
-
-    document.getElementById("topCartBadge").innerText = totalQty;
-    document.getElementById("dockItemCount").innerText = totalQty;
-    document.getElementById("dockTotalAmount").innerText = "₹" + totalPrice;
-
-    var summaryEl = document.getElementById("cartSummaryText");
-    if (keys.length === 0) {
-      summaryEl.innerHTML = '🛒 Cart empty — <span>Tap any item above to add</span>';
-    } else {
-      summaryEl.innerHTML = '🛒 <span>' + totalQty + ' Item(s):</span> ' + parts.join(", ");
-    }
-
-    if (activeCategoryId && activeCategoryId !== "all") {
-      var cat = MENU_DATA.find(function(c) { return c.id === activeCategoryId; });
-      if (cat) renderItemsIntoDrawer(cat.items);
-    } else {
-      var allItems = [];
-      MENU_DATA.forEach(function(c) { allItems = allItems.concat(c.items); });
-      renderItemsIntoDrawer(allItems);
-    }
-  }
-
-  function toggleCartModal() {
-    var modal = document.getElementById("cartModal");
-    modal.classList.toggle("show");
-    if (modal.classList.contains("show")) {
-      renderCartModal();
-    }
-  }
-
-  function renderCartModal() {
-    var list = document.getElementById("cartModalList");
-    var keys = Object.keys(cart);
-    list.innerHTML = "";
-    if (!keys.length) {
-      list.innerHTML = '<p style="font-size:12px;color:#777;padding:10px 0;">Abhi cart mein koi item nahi hai.</p>';
-      return;
-    }
-    keys.forEach(function(key) {
-      var item = cart[key];
-      var row = document.createElement("div");
-      row.className = "menu-item-row";
-      row.innerHTML = '<div class="item-details"><div class="item-title">' + item.name + ' (' + item.variant + ')</div><div class="item-desc">₹' + item.price + ' × ' + item.qty + ' = ₹' + (item.price * item.qty) + '</div></div>';
-
-      var ctrls = document.createElement("div");
-      ctrls.className = "qty-controls";
-
-      var minusBtn = document.createElement("button");
-      minusBtn.type = "button";
-      minusBtn.innerText = "−";
-      minusBtn.addEventListener("click", function() { changeQty(key, -1); });
-
-      var qtySpan = document.createElement("span");
-      qtySpan.style.fontSize = "12px";
-      qtySpan.style.fontWeight = "800";
-      qtySpan.innerText = item.qty;
-
-      var plusBtn = document.createElement("button");
-      plusBtn.type = "button";
-      plusBtn.innerText = "+";
-      plusBtn.addEventListener("click", function() { changeQty(key, 1); });
-
-      ctrls.appendChild(minusBtn);
-      ctrls.appendChild(qtySpan);
-      ctrls.appendChild(plusBtn);
-      row.appendChild(ctrls);
-      list.appendChild(row);
-    });
-  }
-
-  function confirmOrderToTelegram() {
-    if (isSendingOrder) return;
-
-    var keys = Object.keys(cart);
-    var custName = document.getElementById("custName").value.trim();
-    var custPhone = document.getElementById("custPhone").value.trim();
-
-    if (keys.length === 0) {
-      showToast("⚠️ Pehle menu se kam se kam 1 item add karein!", true);
-      return;
-    }
-    if (!custName) {
-      showToast("⚠️ Kripya apna naam likhein!", true);
-      document.getElementById("custName").focus();
-      return;
-    }
-    if (!/^[6-9]\d{9}$/.test(custPhone)) {
-      showToast("⚠️ Sahi 10-digit mobile number dalein!", true);
-      document.getElementById("custPhone").focus();
-      return;
-    }
-
-    isSendingOrder = true;
-
-    var totalAmount = 0;
-    var lines = [];
-    keys.forEach(function(k, idx) {
-      var item = cart[k];
-      var sub = item.price * item.qty;
-      totalAmount += sub;
-      lines.push((idx + 1) + ". " + item.name + " [" + item.variant + "] × " + item.qty + " = ₹" + sub);
-    });
-
-    var nowTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-    var orderMessage =
-      "🍕 NEW ORDER ARRIVED — THE PIZZA HOUSE 🍕\n" +
-      "📍 Outlet: Dohari, Jamalpur\n\n" +
-      "👤 Customer: " + custName + "\n" +
-      "📞 Phone: " + custPhone + "\n\n" +
-      "🛒 Order Details:\n" +
-      lines.join("\n") + "\n\n" +
-      "💰 Total Bill: ₹" + totalAmount + "\n" +
-      "⏰ Time: " + nowTime;
-
-    var btnLabel = document.getElementById("confirmBtnLabel");
-    btnLabel.innerText = "⏳ Sending Order...";
-
-    var directUrl = "https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage?chat_id=" + TELEGRAM_CHAT_ID + "&text=" + encodeURIComponent(orderMessage);
-
-    var beacon = new Image();
-    beacon.src = directUrl;
-
-    try {
-      fetch(directUrl, { mode: "no-cors" }).catch(function() {});
-    } catch (e) {}
-
-    setTimeout(function() {
-      showToast("✅ Order Sent to The Pizza House!", false);
-      cart = {};
-      updateCartUI();
-      document.getElementById("custName").value = "";
-      document.getElementById("custPhone").value = "";
-      btnLabel.innerText = "✅ Confirm Order";
-      isSendingOrder = false;
-    }, 650);
-  }
-
-  function showToast(msg, isError) {
-    var t = document.getElementById("toastMsg");
-    t.style.background = isError ? "#b71c1c" : "#1b5e20";
-    t.innerText = msg;
-    t.style.display = "block";
-    clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(function() {
-      t.style.display = "none";
-    }, 3200);
-  }
-
-  document.getElementById("searchInput").addEventListener("input", function(e) {
-    var q = e.target.value.trim().toLowerCase();
-    if (!q) {
-      openAllMenu();
-      return;
-    }
-    var matched = [];
-    MENU_DATA.forEach(function(c) {
-      c.items.forEach(function(item) {
-        if (item.name.toLowerCase().indexOf(q) !== -1 || item.desc.toLowerCase().indexOf(q) !== -1) {
-          matched.push(item);
-        }
-      });
-    });
-    document.getElementById("drawerTitle").innerText = "Search Results (" + matched.length + ")";
-    renderItemsIntoDrawer(matched);
-  });
-
-  document.querySelectorAll(".round-plus").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      addToCart(btn.getAttribute("data-name"), btn.getAttribute("data-variant"), Number(btn.getAttribute("data-price")));
-    });
-  });
-
-  document.getElementById("menuToggleBtn").addEventListener("click", openAllMenu);
-  document.getElementById("showAllBtn").addEventListener("click", openAllMenu);
-  document.getElementById("viewAllLink").addEventListener("click", openAllMenu);
-  document.getElementById("topCartBtn").addEventListener("click", toggleCartModal);
-  document.getElementById("editCartBtn").addEventListener("click", toggleCartModal);
-  document.getElementById("closeModalBtn").addEventListener("click", toggleCartModal);
-  document.getElementById("cartModal").addEventListener("click", function(e) {
-    if (e.target === this) toggleCartModal();
-  });
-  document.getElementById("confirmBtn").addEventListener("click", confirmOrderToTelegram);
-
-  openAllMenu();
-</script>
-</body>
-</html>
+    </di
