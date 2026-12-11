@@ -36,7 +36,7 @@
       min-height: 100vh;
       position: relative;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
-      padding-bottom: 175px;
+      padding-bottom: 185px;
       overflow-x: hidden;
     }
     .top-header {
@@ -91,20 +91,13 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      border: 1.5px solid #b87a3d;
-      background: #fff6ea;
-      overflow: hidden;
+      border: 1.5px solid #d97706;
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 20px;
-    }
-    .chef-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
     }
     .brand-info .greeting {
       font-size: 10px;
@@ -148,41 +141,25 @@
       border-radius: 16px;
       background: radial-gradient(circle at 82% 40%, #c62828 0%, #820e0b 65%, #4d0604 100%);
       color: #fff;
-      padding: 14px 14px 14px 15px;
+      padding: 14px 15px;
       position: relative;
       overflow: hidden;
       box-shadow: 0 6px 18px rgba(142, 17, 13, 0.22);
-      min-height: 136px;
+      min-height: 134px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
     }
     .hero-content {
-      max-width: 63%;
+      max-width: 67%;
       position: relative;
       z-index: 2;
     }
-    .hero-owner-photo {
-      position: absolute;
-      right: 6px;
-      bottom: 0;
-      height: 128px;
-      width: auto;
-      object-fit: contain;
-      z-index: 1;
-      pointer-events: none;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
-    }
-    .hero-fallback-sticker {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      width: 96px;
-      height: 96px;
-      z-index: 1;
-      pointer-events: none;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
-      display: none;
+    .hero-badge-art {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.35));
     }
     .hero-title {
       font-size: 20px;
@@ -309,7 +286,7 @@
       background: #f5f0ea;
       border: none;
       border-radius: 7px;
-      padding: 3px 8px;
+      padding: 4px 9px;
       font-size: 10px;
       font-weight: 700;
       cursor: pointer;
@@ -680,9 +657,7 @@
   <header class="top-header">
     <button type="button" class="icon-btn" id="menuToggleBtn">☰</button>
     <div class="brand-center">
-      <div class="chef-avatar" id="topAvatarBox">
-        <img id="topOwnerImg" src="owner.png" alt="Owner" />
-      </div>
+      <div class="chef-avatar">🍕</div>
       <div class="brand-info">
         <div class="greeting">Hi, Pizza Lover! 🍕</div>
         <h1>The Pizza House</h1>
@@ -709,8 +684,7 @@
       <div class="hero-quote">Aapka Pyaar, Hamara Swaad.<br>Dil Se Shukriya!</div>
       <a href="tel:7007035664" class="hero-call">📞 Call Now: 70070 35664</a>
     </div>
-    <img id="heroOwnerImg" src="owner.png" alt="Owner" class="hero-owner-photo" />
-    <div id="heroStickerFallback" class="hero-fallback-sticker"></div>
+    <div class="hero-badge-art" id="heroStickerSlot"></div>
   </section>
 
   <div class="section-label-row">
@@ -736,7 +710,7 @@
       <div class="pop-card">
         <div>
           <span class="pop-tag">BESTSELLER</span>
-          <div class="pop-sticker-box" data-sticker="pizza_farmhouse"></div>
+          <div class="pop-sticker-box" id="popSticker1"></div>
           <div class="pop-name">Farmhouse Pizza</div>
           <div class="pop-sub">Fresh paneer, capsicum, tomatoes, onion & corn</div>
         </div>
@@ -749,7 +723,7 @@
       <div class="pop-card">
         <div>
           <span class="pop-tag">POPULAR</span>
-          <div class="pop-sticker-box" data-sticker="burger_paneer_tikki"></div>
+          <div class="pop-sticker-box" id="popSticker2"></div>
           <div class="pop-name">Paneer Tikki Burger</div>
           <div class="pop-sub">Crispy patty, paneer slice, onion & tandoori mayo</div>
         </div>
@@ -762,7 +736,7 @@
       <div class="pop-card">
         <div>
           <span class="pop-tag">POPULAR</span>
-          <div class="pop-sticker-box" data-sticker="sandwich_paneer"></div>
+          <div class="pop-sticker-box" id="popSticker3"></div>
           <div class="pop-name">Paneer Sandwich</div>
           <div class="pop-sub">Onion, tomato, corn, capsicum & paneer</div>
         </div>
@@ -780,4 +754,24 @@
       <h4>AAJ PIZZA HOUSE CHALEIN!</h4>
       <p>Doston ko call karo, ready ho jao! Garam slice aur doston ki baatein wait nahi karti!</p>
     </div>
- 
+    <div style="width:48px;height:48px;flex-shrink:0;" id="promoStickerSlot"></div>
+  </section>
+
+  <section class="outlets-strip">
+    <div class="outlet-box">
+      <strong>🏪 Outlet 1: Dohari</strong>
+      <span>Dohari Jamalpur Mirzapur</span>
+    </div>
+    <div class="outlet-box">
+      <strong>🏪 Outlet 2: Baburi</strong>
+      <span>Near Indian Gas, Baburi Chandauli • 7683026299</span>
+    </div>
+  </section>
+</div>
+
+<div class="checkout-dock">
+  <div class="cart-summary-bar">
+    <div class="cart-items-preview" id="cartSummaryText">
+      🛒 Cart empty — <span>Tap any item above to add</span>
+    </div>
+    <button type="button" class="view-cart-btn" id="editCartBtn">Edit Items (<span id="dockItemC
