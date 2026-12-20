@@ -164,7 +164,8 @@
       gap: 8px;
     }
 
-    .admin-fields input {
+    .admin-fields input,
+    .admin-fields select {
       width: 100%;
       padding: 9px 11px;
       border: 1.5px solid #ede6dc;
@@ -172,11 +173,18 @@
       font-size: 12.5px;
       background: #faf8f5;
       outline: none;
+      color: #1c1917;
     }
 
-    .admin-fields input:focus {
+    .admin-fields input:focus,
+    .admin-fields select:focus {
       border-color: #e53935;
       background: #fff;
+    }
+
+    #newCategoryInputs {
+      display: none;
+      gap: 8px;
     }
 
     .admin-hint {
@@ -831,15 +839,18 @@
         <span style="font-size:11px;color:#1b5e20;">Unlocked</span>
       </h3>
       <div class="admin-fields">
-        <input type="text" id="adminCategory" placeholder="Category (e.g., Ice Cream, Pizza, Burger)" />
-        <input type="text" id="adminEmoji" placeholder="Category Emoji (optional, e.g., 🍨)" />
-        <input type="text" id="adminItemName" placeholder="Item Name (e.g., Choco Bar)" />
+        <select id="adminCategorySelect"></select>
+        <div id="newCategoryInputs">
+          <input type="text" id="adminCategory" placeholder="New Category Name (e.g., Shakes, Mocktails)" />
+          <input type="text" id="adminEmoji" placeholder="Category Emoji (optional, e.g., 🥤)" />
+        </div>
+        <input type="text" id="adminItemName" placeholder="Item Name (e.g., Choco Bar, American Nut)" />
         <input type="text" id="adminItemDesc" placeholder="Description (optional)" />
         <input type="text" id="adminVariantLabel" placeholder="Variant Label (optional — leave blank for Burger/Sandwich)" />
         <input type="number" id="adminPrice" placeholder="Price in ₹ (e.g., 50)" />
-        <input type="text" id="adminPhotoUrl" placeholder="Photo URL or Google Drive Share Link (optional)" />
+        <input type="text" id="adminPhotoUrl" placeholder="Unsplash Image URL, Direct URL, or Google Drive Share Link" />
         <div class="admin-hint">
-          Drive Photo Tip: Set Drive file to "Anyone with the link" and paste the share link directly.
+          Photo Tip: Paste any <b>Unsplash direct link</b> (<code>https://images.unsplash.com/photo-...</code>), direct image URL, or Google Drive share link (auto-converted).
         </div>
       </div>
       <div class="admin-btn-row">
@@ -851,7 +862,7 @@
     <div class="search-wrap">
       <div class="search-box">
         <span>🔍</span>
-        <input type="text" id="searchInput" placeholder="Search pizza, burger, sandwich, rice, noodles..." />
+        <input type="text" id="searchInput" placeholder="Search pizza, burger, sandwich, rice, noodles, ice cream..." />
       </div>
     </div>
 
@@ -976,7 +987,12 @@
   <script>
     var TELEGRAM_BOT_TOKEN = "9257823671:AAF1uRx8QGALH-DTSCxdTgzucZ3bh00wrbg";
     var TELEGRAM_CHAT_ID = "8300323236";
-    var OWNER_PASSWORD = "7007035"; // Change this to your secret password
+    var OWNER_PASSWORD = "YOUR_PASSWORD_HERE"; // Change this to your secret password
+
+    // Optional: Paste your Google Apps Script Web App URL or Firebase JSON endpoint here
+    // to sync owner-added menu items across PC and mobile Chrome.
+    // Leave empty ("") to use local browser storage only.
+    var MENU_SYNC_URL = "";
 
     var DEFAULT_MENU_DATA = [
       {
@@ -1023,7 +1039,7 @@
         emoji: "🍚",
         items: [
           { name: "Manchurian Rice", desc: "Fried rice tossed with Manchurian balls", img: "", variants: [{ label: "Half", price: 20 }, { label: "Full", price: 40 }] },
-          { name: "Paneer Rice", desc: "schezwan fried rice with fresh paneer cubes", img: "", variants: [{ label: "Half", price: 40 }, { label: "Full", price: 80 }] },
+          { name: "Paneer Rice", desc: "Schezwan fried rice with fresh paneer cubes", img: "", variants: [{ label: "Half", price: 40 }, { label: "Full", price: 80 }] },
           { name: "Paneer Manchurian Rice", desc: "Combo of paneer & Manchurian fried rice", img: "", variants: [{ label: "Half", price: 45 }, { label: "Full", price: 90 }] }
         ]
       },
@@ -1061,6 +1077,14 @@
         items: [
           { name: "Banarasi Lassi", desc: "Thick, creamy traditional kullad lassi", img: "", variants: [{ label: "Full", price: 50 }] }
         ]
+      },
+      {
+        id: "icecream",
+        name: "Ice Cream",
+        emoji: "🍨",
+        items: [
+          { name: "American Nut", desc: "Creamy ice cream loaded with roasted nuts (price editable via Owner Panel)", img: "", variants: [{ label: "", price: 50 }] }
+        ]
       }
     ];
 
@@ -1083,6 +1107,32 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(MENU_DATA));
       } catch (e) {}
+      pushMenuToCloud();
+    }
+
+    function syncMenuFromCloud() {
+      if (!MENU_SYNC_URL) return;
+      fetch(MENU_SYNC_URL, { cache: "no-store" })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          if (Array.isArray(data) && data.length > 0) {
+            MENU_DATA = data;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(MENU_DATA)); } catch (e) {}
+            populateAdminCategorySelect();
+            renderCategories();
+            refreshCurrentView();
+          }
+        })
+        .catch(function() {});
+    }
+
+    function pushMenuToCloud() {
+      if (!MENU_SYNC_URL) return;
+      fetch(MENU_SYNC_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(MENU_DATA)
+      }).catch(function() {});
     }
 
     var MENU_DATA = loadMenuData();
@@ -1103,14 +1153,45 @@
       return trimmed;
     }
 
+    function populateAdminCategorySelect() {
+      var sel = document.getElementById("adminCategorySelect");
+      if (!sel) return;
+      var prev = sel.value;
+      sel.innerHTML = "";
+      MENU_DATA.forEach(function(c) {
+        var opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = c.emoji + " " + c.name;
+        sel.appendChild(opt);
+      });
+      var newOpt = document.createElement("option");
+      newOpt.value = "__new__";
+      newOpt.textContent = "+ Create New Category";
+      sel.appendChild(newOpt);
+
+      if (prev && Array.prototype.some.call(sel.options, function(o) { return o.value === prev; })) {
+        sel.value = prev;
+      }
+      toggleNewCategoryFields();
+    }
+
+    function toggleNewCategoryFields() {
+      var sel = document.getElementById("adminCategorySelect");
+      var box = document.getElementById("newCategoryInputs");
+      if (!sel || !box) return;
+      box.style.display = sel.value === "__new__" ? "grid" : "none";
+    }
+
     function unlockOwnerMode() {
       if (isOwnerUnlocked) {
+        populateAdminCategorySelect();
         document.getElementById("ownerAdminPanel").style.display = "block";
         return;
       }
       var pass = prompt("Enter Owner Password:");
       if (pass === OWNER_PASSWORD) {
         isOwnerUnlocked = true;
+        populateAdminCategorySelect();
         document.getElementById("ownerAdminPanel").style.display = "block";
         showToast("Owner mode unlocked!", false);
         refreshCurrentView();
@@ -1129,7 +1210,8 @@
     function addMenuItemFromAdmin() {
       if (!isOwnerUnlocked) return;
 
-      var catName = document.getElementById("adminCategory").value.trim();
+      var selVal = document.getElementById("adminCategorySelect").value;
+      var catName = "";
       var catEmoji = document.getElementById("adminEmoji").value.trim() || "🍽️";
       var itemName = document.getElementById("adminItemName").value.trim();
       var itemDesc = document.getElementById("adminItemDesc").value.trim() || "Freshly prepared";
@@ -1138,17 +1220,32 @@
       var rawPhotoUrl = document.getElementById("adminPhotoUrl").value.trim();
       var finalImg = convertDriveLink(rawPhotoUrl);
 
+      var existingCat = null;
+      if (selVal === "__new__") {
+        catName = document.getElementById("adminCategory").value.trim();
+        if (!catName) {
+          showToast("Please enter a New Category Name!", true);
+          return;
+        }
+        for (var i = 0; i < MENU_DATA.length; i++) {
+          if (MENU_DATA[i].name.toLowerCase() === catName.toLowerCase()) {
+            existingCat = MENU_DATA[i];
+            break;
+          }
+        }
+      } else {
+        for (var j = 0; j < MENU_DATA.length; j++) {
+          if (MENU_DATA[j].id === selVal) {
+            existingCat = MENU_DATA[j];
+            catName = existingCat.name;
+            break;
+          }
+        }
+      }
+
       if (!catName || !itemName || isNaN(price) || price <= 0) {
         showToast("Please enter Category, Item Name, and valid Price!", true);
         return;
-      }
-
-      var existingCat = null;
-      for (var i = 0; i < MENU_DATA.length; i++) {
-        if (MENU_DATA[i].name.toLowerCase() === catName.toLowerCase()) {
-          existingCat = MENU_DATA[i];
-          break;
-        }
       }
 
       var newItem = {
@@ -1171,15 +1268,18 @@
 
       saveMenuData();
 
+      document.getElementById("adminCategory").value = "";
+      document.getElementById("adminEmoji").value = "";
       document.getElementById("adminItemName").value = "";
       document.getElementById("adminItemDesc").value = "";
       document.getElementById("adminVariantLabel").value = "";
       document.getElementById("adminPrice").value = "";
       document.getElementById("adminPhotoUrl").value = "";
 
+      populateAdminCategorySelect();
       renderCategories();
       refreshCurrentView();
-      showToast("Added to menu: " + itemName, false);
+      showToast("Added to " + catName + ": " + itemName, false);
     }
 
     function deleteMenuItem(catId, itemName) {
@@ -1200,6 +1300,7 @@
       }
 
       saveMenuData();
+      populateAdminCategorySelect();
       renderCategories();
       refreshCurrentView();
       showToast("Deleted: " + itemName, false);
@@ -1582,6 +1683,8 @@
             document.getElementById("custPhone").value = "";
             document.getElementById("topCartBadge").innerText = "0";
             document.getElementById("dockItemCount").innerText = "0";
+            var totEl = document.getElementById("dockTotalAmount");
+            if (totEl) totEl.innerText = "₹0";
             document.getElementById("cartSummaryText").innerHTML =
               '✅ Order Sent! — <span>Tap green button below for New Order</span>';
             isOrderCompleteState = true;
@@ -1589,6 +1692,7 @@
             btn.disabled = false;
             btn.style.background = "#1b5e20";
             btn.innerHTML = '<span>✅ Order received at counter! thankyou! order again</span><span>↻</span>';
+            refreshCurrentView();
             showToast("✅ Order Sent to The Pizza House!", false);
           }, 800);
         });
@@ -1608,6 +1712,8 @@
     document.getElementById("searchInput").oninput = function() {
       refreshCurrentView();
     };
+
+    document.getElementById("adminCategorySelect").onchange = toggleNewCategoryFields;
 
     document.querySelectorAll(".round-plus").forEach(function(b) {
       b.onclick = function() {
@@ -1633,7 +1739,9 @@
     };
     document.getElementById("confirmBtn").onclick = confirmOrderToTelegram;
 
+    populateAdminCategorySelect();
     openAllMenu();
+    syncMenuFromCloud();
   </script>
 </body>
 </html>
