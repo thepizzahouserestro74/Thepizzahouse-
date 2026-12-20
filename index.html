@@ -1,6 +1,359 @@
-<html>
-<style>
-   div{min-height:1em;}
-</style>
-<body>&lt;!DOCTYPE html&gt;<br/>&lt;html lang=&quot;en&quot;&gt;<br/>&lt;head&gt;<br/>  &lt;meta charset=&quot;UTF-8&quot; /&gt;<br/>  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;<br/>  &lt;title&gt;The Pizza House - Order Online&lt;/title&gt;<br/>  &lt;style&gt;<br/>    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif; }<br/>    body { background: #fdf5f3; color: #2d1b19; padding-bottom: 165px; -webkit-tap-highlight-color: transparent; }<br/>    .header { background: linear-gradient(135deg, #c62828, #e53935); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(198,40,40,0.25); }<br/>    .header h1 { font-size: 19px; font-weight: 800; }<br/>    .header p { font-size: 11px; opacity: 0.92; margin-top: 2px; }<br/>    .owner-btn { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.6); padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; cursor: pointer; }<br/>    #adminPanel { display: none; background: #fff; margin: 14px; padding: 16px; border-radius: 14px; border: 2px dashed #d32f2f; }<br/>    #adminPanel h3 { font-size: 15px; color: #c62828; margin-bottom: 10px; display: flex; justify-content: space-between; }<br/>    .admin-grid { display: grid; gap: 8px; }<br/>    .admin-grid input { width: 100%; padding: 9px 12px; border: 1px solid #d5c5c3; border-radius: 8px; font-size: 13px; }<br/>    .admin-actions { display: flex; gap: 8px; margin-top: 10px; }<br/>    .btn-save { flex: 1; background: #2e7d32; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; }<br/>    .btn-logout { background: #455a64; color: #fff; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }<br/>    .btn-reset { background: #fff; color: #c62828; border: 1px solid #c62828; padding: 8px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; margin-top: 8px; width: 100%; }<br/>    .search-box { padding: 12px 14px 4px; }<br/>    .search-box input { width: 100%; padding: 10px 16px; border-radius: 24px; border: 1px solid #e0cfcc; font-size: 14px; outline: none; background: #fff; }<br/>    .section-title { padding: 12px 14px 6px; display: flex; justify-content: space-between; align-items: center; }<br/>    .section-title h2 { font-size: 16px; font-weight: 800; }<br/>    .section-title span { font-size: 11px; color: #c62828; font-weight: 600; }<br/>    .category-strip { display: flex; gap: 10px; overflow-x: auto; padding: 6px 14px 12px; scrollbar-width: none; }<br/>    .category-strip::-webkit-scrollbar { display: none; }<br/>    .cat-card { min-width: 78px; background: #fff; border: 1.5px solid #eee; border-radius: 14px; padding: 10px 6px; text-align: center; cursor: pointer; flex-shrink: 0; }<br/>    .cat-card.active { border-color: #d32f2f; background: #ffebee; }<br/>    .cat-card .emoji { font-size: 24px; display: block; margin-bottom: 4px; }<br/>    .cat-card .name { font-size: 12px; font-weight: 700; color: #333; white-space: nowrap; }<br/>    .menu-wrapper { background: #fff; margin: 4px 14px 16px; border-radius: 16px; border: 1px solid #f0dedb; padding: 12px; }<br/>    .menu-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #f2f2f2; margin-bottom: 6px; }<br/>    .menu-header h3 { font-size: 15px; color: #b71c1c; font-weight: 800; }<br/>    .show-all-btn { background: #f5f5f5; color: #333; border: none; padding: 5px 12px; border-radius: 16px; font-size: 12px; font-weight: 700; cursor: pointer; }<br/>    .drawer-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid #f4f4f4; }<br/>    .drawer-item:last-child { border-bottom: none; }<br/>    .item-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }<br/>    .item-img { width: 54px; height: 54px; border-radius: 10px; object-fit: cover; border: 1px solid #eee; flex-shrink: 0; }<br/>    .drawer-item-info h4 { font-size: 14px; font-weight: 700; color: #222; }<br/>    .drawer-item-info p { font-size: 11.5px; color: #777; margin-top: 2px; line-height: 1.3; }<br/>    .drawer-item-variants { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }<br/>    .variant-pill { border: 1.5px solid #d32f2f; color: #d32f2f; background: #fff; padding: 6px 12px; border-radius: 20px; font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap; }<br/>    .qty-pill { display: inline-flex; align-items: center; gap: 6px; background: #d32f2f; color: #fff; padding: 4px 8px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }<br/>    .qty-pill button { background: #fff; color: #d32f2f; border: none; border-radius: 50%; width: 22px; height: 22px; font-weight: 900; font-size: 15px; cursor: pointer; line-height: 1; }<br/>    .del-btn { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; margin-top: 4px; }<br/>    .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 2px solid #f0dedb; padding: 10px 14px 12px; box-shadow: 0 -4px 16px rgba(0,0,0,0.08); z-index: 200; }<br/>    .cart-summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12px; }<br/>    .cart-summary-text { color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; font-weight: 600; }<br/>    .cart-summary strong { color: #b71c1c; background: #ffebee; padding: 2px 8px; border-radius: 12px; font-size: 11px; }<br/>    .cart-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }<br/>    .cart-inputs input { width: 100%; padding: 9px 12px; border: 1px solid #ddd; border-radius: 18px; font-size: 12px; outline: none; }<br/>    .confirm-btn { width: 100%; background: #d32f2f; color: #fff; border: none; padding: 12px 16px; border-radius: 12px; font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }<br/>    .confirm-btn:disabled { background: #888; cursor: not-allowed; }<br/>    #toastMsg { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); background: #2e7d32; color: #fff; padding: 9px 18px; border-radius: 22px; font-size: 13px; font-weight: 600; display: none; z-index: 999; max-width: 90%; text-align: center; }<br/>  &lt;/style&gt;<br/>&lt;/head&gt;<br/>&lt;body&gt;<br/>  &lt;div class=&quot;header&quot;&gt;<br/>    &lt;div&gt;&lt;h1&gt;The Pizza House&lt;/h1&gt;&lt;p&gt;Dohari • Jamalpur • Baburi&lt;/p&gt;&lt;/div&gt;<br/>    &lt;button type=&quot;button&quot; class=&quot;owner-btn&quot; onclick=&quot;unlockOwnerMode()&quot;&gt;Owner Login&lt;/button&gt;<br/>  &lt;/div&gt;<br/><br/>  &lt;div id=&quot;adminPanel&quot;&gt;<br/>    &lt;h3&gt;&lt;span&gt;Admin Mode: Add Item&lt;/span&gt;&lt;span style=&quot;font-size:11px;color:#2e7d32;&quot;&gt;Unlocked&lt;/span&gt;&lt;/h3&gt;<br/>    &lt;div class=&quot;admin-grid&quot;&gt;<br/>      &lt;input type=&quot;text&quot; id=&quot;newCatName&quot; placeholder=&quot;Category (e.g., Ice Cream, Pizza, Burger)&quot; /&gt;<br/>      &lt;input type=&quot;text&quot; id=&quot;newCatEmoji&quot; placeholder=&quot;Emoji (optional, e.g., 🍨)&quot; /&gt;<br/>      &lt;input type=&quot;text&quot; id=&quot;newItemName&quot; placeholder=&quot;Item Name (e.g., Choco Bar)&quot; /&gt;<br/>      &lt;input type=&quot;text&quot; id=&quot;newItemDesc&quot; placeholder=&quot;Description (optional)&quot; /&gt;<br/>      &lt;input type=&quot;text&quot; id=&quot;newItemLabel&quot; placeholder=&quot;Label (optional — Burger/Sandwich ke liye khali)&quot; /&gt;<br/>      &lt;input type=&quot;number&quot; id=&quot;newItemPrice&quot; placeholder=&quot;Price in ₹&quot; /&gt;<br/>      &lt;input type=&quot;text&quot; id=&quot;newItemImg&quot; placeholder=&quot;Google Drive Link ya Photo URL (optional)&quot; /&gt;<br/>    &lt;/div&gt;<br/>    &lt;div class=&quot;admin-actions&quot;&gt;<br/>      &lt;button type=&quot;button&quot; class=&quot;btn-save&quot; onclick=&quot;addNewItemFromAdmin()&quot;&gt;+ Save Item&lt;/button&gt;<br/>      &lt;button type=&quot;button&quot; class=&quot;btn-logout&quot; onclick=&quot;logoutOwnerMode()&quot;&gt;Lock&lt;/button&gt;<br/>    &lt;/div&gt;<br/>    &lt;button type=&quot;button&quot; class=&quot;btn-reset&quot; onclick=&quot;resetMenuToDefault()&quot;&gt;Reset Menu to Default&lt;/button&gt;<br/>  &lt;/div&gt;<br/><br/>  &lt;div class=&quot;search-box&quot;&gt;&lt;input type=&quot;text&quot; id=&quot;searchInput&quot; placeholder=&quot;Search pizza, burger, sandwich, lassi...&quot; /&gt;&lt;/div&gt;<br/>  &lt;div class=&quot;section-title&quot;&gt;&lt;h2&gt;Explore Menu&lt;/h2&gt;&lt;span&gt;Tap category to filter&lt;/span&gt;&lt;/div&gt;<br/>  &lt;div class=&quot;category-strip&quot; id=&quot;categoryStrip&quot;&gt;&lt;/div&gt;<br/><br/>  &lt;div class=&quot;menu-wrapper&quot;&gt;<br/>    &lt;div class=&quot;menu-header&quot;&gt;<br/>      &lt;h3 id=&quot;currentCatTitle&quot;&gt;Complete Menu Card (All Items)&lt;/h3&gt;<br/>      &lt;button type=&quot;button&quot; class=&quot;show-all-btn&quot; onclick=&quot;openAllMenu()&quot;&gt;Show All&lt;/button&gt;<br/>    &lt;/div&gt;<br/>    &lt;div id=&quot;drawerItemsList&quot;&gt;&lt;/div&gt;<br/>  &lt;/div&gt;<br/><br/>  &lt;div class=&quot;cart-bar&quot;&gt;<br/>    &lt;div class=&quot;cart-summary&quot;&gt;<br/>      &lt;div class=&quot;cart-summary-text&quot; id=&quot;cartSummaryText&quot;&gt;Cart is empty. Tap + Add on any item!&lt;/div&gt;<br/>      &lt;strong id=&quot;cartCountBadge&quot;&gt;0 Items&lt;/strong&gt;<br/>    &lt;/div&gt;<br/>    &lt;div class=&quot;cart-inputs&quot;&gt;<br/>      &lt;input type=&quot;text&quot; id=&quot;custName&quot; placeholder=&quot;Aapka Naam&quot; /&gt;<br/>      &lt;input type=&quot;tel&quot; id=&quot;custPhone&quot; placeholder=&quot;Mobile Number (10 digit)&quot; maxlength=&quot;10&quot; /&gt;<br/>    &lt;/div&gt;<br/>    &lt;button type=&quot;button&quot; class=&quot;confirm-btn&quot; id=&quot;confirmOrderBtn&quot; onclick=&quot;confirmOrderToTelegram()&quot;&gt;<br/>      &lt;span id=&quot;confirmBtnLabel&quot;&gt;Confirm Order&lt;/span&gt;<br/>      &lt;span id=&quot;cartTotalAmt&quot;&gt;₹0&lt;/span&gt;<br/>    &lt;/button&gt;<br/>  &lt;/div&gt;<br/>  &lt;div id=&quot;toastMsg&quot;&gt;&lt;/div&gt;<br/><br/>  &lt;script&gt;<br/>    var OWNER_PASSWORD = &quot;YOUR_PASSWORD_HERE&quot;;<br/>    var TELEGRAM_BOT_TOKEN = &quot;YOUR_BOT_TOKEN_HERE&quot;;<br/>    var TELEGRAM_CHAT_ID = &quot;YOUR_CHAT_ID_HERE&quot;;<br/>    var GOOGLE_SHEET_WEBHOOK_URL = &quot;&quot;;<br/><br/>    var DEFAULT_MENU_DATA = [<br/>      { id: &quot;pizza&quot;, name: &quot;Pizza&quot;, emoji: &quot;🍕&quot;, items: [<br/>        { name: &quot;Corn Pizza&quot;, desc: &quot;Sweet Corn &amp; Mozzarella Cheese&quot;, img: &quot;&quot;, variants: [{ label: &quot;Regular&quot;, price: 130 }] },<br/>        { name: &quot;Mix Veg Pizza&quot;, desc: &quot;Onion, Tomato, Capsicum, Sweet Corn&quot;, img: &quot;&quot;, variants: [{ label: &quot;Regular&quot;, price: 130 }] },<br/>        { name: &quot;Corn &amp; Paneer Pizza&quot;, desc: &quot;Sweet Corn &amp; Fresh Paneer&quot;, img: &quot;&quot;, variants: [{ label: &quot;Regular&quot;, price: 150 }] },<br/>        { name: &quot;Farmhouse Pizza&quot;, desc: &quot;Onion, Tomato, Capsicum, Corn &amp; Paneer&quot;, img: &quot;&quot;, variants: [{ label: &quot;Regular&quot;, price: 150 }] },<br/>        { name: &quot;Mexican Spicy Pizza&quot;, desc: &quot;Onion, Tomato, Capsicum, Corn, Jalapeno &amp; Olives&quot;, img: &quot;&quot;, variants: [{ label: &quot;Regular&quot;, price: 150 }] },<br/>        { name: &quot;Veggie Supreme (All-in-One) Pizza&quot;, desc: &quot;Onion, Tomato, Capsicum, Corn, Jalapeno, Black Olives &amp; Paneer&quot;, img: &quot;&quot;, variants: [{ label: &quot;Regular&quot;, price: 170 }] }<br/>      ]},<br/>      { id: &quot;burger&quot;, name: &quot;Burger&quot;, emoji: &quot;🍔&quot;, items: [<br/>        { name: &quot;Veg Burger&quot;, desc: &quot;Crispy patty with fresh veggies &amp; mayo&quot;, img: &quot;&quot;, variants: [{ label: &quot;&quot;, price: 50 }] },<br/>        { name: &quot;Cheese Burger&quot;, desc: &quot;Crispy patty with melted cheese slice&quot;, img: &quot;&quot;, variants: [{ label: &quot;&quot;, price: 70 }] },<br/>        { name: &quot;Paneer Burger&quot;, desc: &quot;Grilled paneer patty with special sauce&quot;, img: &quot;&quot;, variants: [{ label: &quot;&quot;, price: 80 }] }<br/>      ]},<br/>      { id: &quot;sandwich&quot;, name: &quot;Sandwich&quot;, emoji: &quot;🥪&quot;, items: [<br/>        { name: &quot;Veg Grilled Sandwich&quot;, desc: &quot;Fresh veggies grilled with butter&quot;, img: &quot;&quot;, variants: [{ label: &quot;&quot;, price: 60 }] },<br/>        { name: &quot;Paneer Cheese Sandwich&quot;, desc: &quot;Paneer &amp; cheese loaded sandwich&quot;, img: &quot;&quot;, variants: [{ label: &quot;&quot;, price: 90 }] }<br/>      ]},<br/>      { id: &quot;paneer_rice&quot;, name: &quot;Paneer Rice&quot;, emoji: &quot;🍚&quot;, items: [<br/>        { name: &quot;Paneer Fried Rice&quot;, desc: &quot;Basmati rice tossed with paneer&quot;, img: &quot;&quot;, variants: [{ label: &quot;Full&quot;, price: 120 }] }<br/>      ]},<br/>      { id: &quot;lassi&quot;, name: &quot;Lassi&quot;, emoji: &quot;🥛&quot;, items: [<br/>        { name: &quot;Banarasi Lassi&quot;, desc: &quot;Thick creamy kullad lassi&quot;, img: &quot;&quot;, variants: [{ label: &quot;Full&quot;, price: 50 }] }<br/>      ]}<br/>    ];<br/><br/>    function loadMenu() {<br/>      try {<br/>        var s = localStorage.getItem(&quot;tph_menu_v3&quot;);<br/>        if (s) { var p = JSON.parse(s); if (Array.isArray(p) &amp;&amp; p.length &gt; 0) return p; }<br/>      } catch (e) {}<br/>      return JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));<br/>    }<br/><br/>    var MENU_DATA = loadMenu(), cart = {}, activeCategoryId = &quot;all&quot;, isOwnerUnlocked = false, isSendingOrder = false, lastOrderTime = 0;<br/><br/>    function convertDriveLink(u) {<br/>      if (!u) return &quot;&quot;;<br/>      var t = u.trim(), m = t.match(/\/d\/([a-zA-Z0-9_-]+)/) || t.match(/id=([a-zA-Z0-9_-]+)/);<br/>      return (t.indexOf(&quot;drive.google.com&quot;) !== -1 &amp;&amp; m &amp;&amp; m[1]) ? &quot;https://lh3.googleusercontent.com/d/&quot; + m[1] : t;<br/>    }<br/><br/>    function esc(s) { return String(s || &quot;&quot;).replace(/\\/g, &quot;\\\\&quot;).replace(/&#39;/g, &quot;\\&#39;&quot;).replace(/&quot;/g, &quot;&amp;quot;&quot;); }<br/><br/>    function unlockOwnerMode() {<br/>      if (isOwnerUnlocked) { document.getElementById(&quot;adminPanel&quot;).style.display = &quot;block&quot;; return; }<br/>      var pass = prompt(&quot;Enter Owner Password:&quot;);<br/>      if (pass === OWNER_PASSWORD) {<br/>        isOwnerUnlocked = true;<br/>        document.getElementById(&quot;adminPanel&quot;).style.display = &quot;block&quot;;<br/>        showToast(&quot;Admin Mode Unlocked!&quot;);<br/>        refreshCurrentView();<br/>      } else if (pass !== null) showToast(&quot;Galat password!&quot;, true);<br/>    }<br/><br/>    function logoutOwnerMode() {<br/>      isOwnerUnlocked = false;<br/>      document.getElementById(&quot;adminPanel&quot;).style.display = &quot;none&quot;;<br/>      showToast(&quot;Admin Mode Locked.&quot;);<br/>      refreshCurrentView();<br/>    }<br/><br/>    function addNewItemFromAdmin() {<br/>      var cName = document.getElementById(&quot;newCatName&quot;).value.trim();<br/>      var cEmoji = document.getElementById(&quot;newCatEmoji&quot;).value.trim() || &quot;🍽️&quot;;<br/>      var iName = document.getElementById(&quot;newItemName&quot;).value.trim();<br/>      var iDesc = document.getElementById(&quot;newItemDesc&quot;).value.trim() || &quot;Freshly prepared&quot;;<br/>      var iLabel = document.getElementById(&quot;newItemLabel&quot;).value.trim();<br/>      var iPrice = parseFloat(document.getElementById(&quot;newItemPrice&quot;).value);<br/>      var iImg = convertDriveLink(document.getElementById(&quot;newItemImg&quot;).value.trim());<br/><br/>      if (!cName || !iName || isNaN(iPrice) || iPrice &lt;= 0) { showToast(&quot;Category, Name aur Price bharein!&quot;, true); return; }<br/>      var cat = MENU_DATA.find(function(c) { return c.name.toLowerCase() === cName.toLowerCase(); });<br/>      var item = { name: iName, desc: iDesc, img: iImg, variants: [{ label: iLabel, price: iPrice }] };<br/>      if (cat) cat.items.push(item);<br/>      else MENU_DATA.push({ id: &quot;cat_&quot; + Date.now(), name: cName, emoji: cEmoji, items: [item] });<br/><br/>      localStorage.setItem(&quot;tph_menu_v3&quot;, JSON.stringify(MENU_DATA));<br/>      [&quot;newItemName&quot;,&quot;newItemDesc&quot;,&quot;newItemLabel&quot;,&quot;newItemPrice&quot;,&quot;newItemImg&quot;].forEach(function(id){ document.getElementById(id).value = &quot;&quot;; });<br/>      renderCategories(); refreshCurrentView();<br/>      showToast(iName + &quot; add ho gaya!&quot;);<br/>    }<br/><br/>    function deleteItem(catId, itemName) {<br/>      if (!isOwnerUnlocked || !confirm(itemName + &quot; delete karein?&quot;)) return;<br/>      for (var i = 0; i &lt; MENU_DATA.length; i++) {<br/>        if (MENU_DATA[i].id === catId) {<br/>          MENU_DATA[i].items = MENU_DATA[i].items.filter(function(it){ return it.name !== itemName; });<br/>          if (MENU_DATA[i].items.length === 0) { MENU_DATA.splice(i, 1); activeCategoryId = &quot;all&quot;; }<br/>          break;<br/>        }<br/>      }<br/>      localStorage.setItem(&quot;tph_menu_v3&quot;, JSON.stringify(MENU_DATA));<br/>      renderCategories(); refreshCurrentView();<br/>      showToast(itemName + &quot; delete ho gaya.&quot;);<br/>    }<br/><br/>    function resetMenuToDefault() {<br/>      if (!isOwnerUnlocked || !confirm(&quot;Default menu reset karein?&quot;)) return;<br/>      localStorage.removeItem(&quot;tph_menu_v3&quot;);<br/>      MENU_DATA = JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));<br/>      activeCategoryId = &quot;all&quot;;<br/>      renderCategories(); openAllMenu();<br/>      showToast(&quot;Menu reset ho gaya!&quot;);<br/>    }<br/><br/>    function renderCategories() {<br/>      var s = document.getElementById(&quot;categoryStrip&quot;); s.innerHTML = &quot;&quot;;<br/>      MENU_DATA.forEach(function(cat) {<br/>        var d = document.createElement(&quot;div&quot;);<br/>        d.className = &quot;cat-card&quot; + (activeCategoryId === cat.id ? &quot; active&quot; : &quot;&quot;);<br/>        d.innerHTML = &#39;&lt;span class=&quot;emoji&quot;&gt;&#39; + cat.emoji + &#39;&lt;/span&gt;&lt;span class=&quot;name&quot;&gt;&#39; + cat.name + &#39;&lt;/span&gt;&#39;;<br/>        d.onclick = function() {<br/>          activeCategoryId = cat.id;<br/>          document.getElementById(&quot;searchInput&quot;).value = &quot;&quot;;<br/>          document.getElementById(&quot;currentCatTitle&quot;).innerText = cat.emoji + &quot; &quot; + cat.name;<br/>          renderCategories(); renderItemsIntoDrawer(cat.items, cat.id);<br/>        };<br/>        s.appendChild(d);<br/>      });<br/>    }<br/><br/>    function openAllMenu() {<br/>      activeCategoryId = &quot;all&quot;;<br/>      document.getElementById(&quot;currentCatTitle&quot;).innerText = &quot;Complete Menu Card (All Items)&quot;;<br/>      renderCategories();<br/>      var all = [];<br/>      MENU_DATA.forEach(function(cat) {<br/>        cat.items.forEach(function(it) { all.push({ name: it.name, desc: it.desc, img: it.img, variants: it.variants, _catId: cat.id }); });<br/>      });<br/>      renderItemsIntoDrawer(all);<br/>    }<br/><br/>    function refreshCurrentView() {<br/>      var q = document.getElementById(&quot;searchInput&quot;).value.trim().toLowerCase();<br/>      if (q) filterBySearch(q);<br/>      else if (activeCategoryId === &quot;all&quot;) openAllMenu();<br/>      else {<br/>        var c = MENU_DATA.find(function(x){ return x.id === activeCategoryId; });<br/>        if (c) renderItemsIntoDrawer(c.items, c.id); else openAllMenu();<br/>      }<br/>    }<br/><br/>    function renderItemsIntoDrawer(items, fallbackCatId) {<br/>      var list = document.getElementById(&quot;drawerItemsList&quot;); list.innerHTML = &quot;&quot;;<br/>      if (!items || !items.length) { list.innerHTML = &#39;&lt;p style=&quot;text-align:center;color:#888;padding:20px 0;&quot;&gt;Koi item nahi mila.&lt;/p&gt;&#39;; return; }<br/>      items.forEach(function(item) {<br/>        var catId = item._catId || fallbackCatId, row = document.createElement(&quot;div&quot;); row.className = &quot;drawer-item&quot;;<br/>        var vHtml = &quot;&quot;;<br/>        item.variants.forEach(function(v) {<br/>          var k = item.name + &quot;__&quot; + (v.label || &quot;&quot;), qty = cart[k] ? cart[k].qty : 0, lbl = v.label ? v.label + &quot; &quot; : &quot;&quot;;<br/>          if (qty &gt; 0) {<br/>            vHtml += &#39;&lt;div class=&quot;qty-pill&quot;&gt;&lt;span&gt;&#39; + lbl + &#39;₹&#39; + v.price + &#39;&lt;/span&gt;&lt;button type=&quot;button&quot; onclick=&quot;changeQty(\&#39;&#39; + esc(k) + &#39;\&#39;,-1)&quot;&gt;-&lt;/button&gt;&lt;span&gt;&#39; + qty + &#39;&lt;/span&gt;&lt;button type=&quot;button&quot; onclick=&quot;changeQty(\&#39;&#39; + esc(k) + &#39;\&#39;,1)&quot;&gt;+&lt;/button&gt;&lt;/div&gt;&#39;;<br/>          } else {<br/>            vHtml += &#39;&lt;button type=&quot;button&quot; class=&quot;variant-pill&quot; onclick=&quot;addToCart(\&#39;&#39; + esc(item.name) + &#39;\&#39;,\&#39;&#39; + esc(v.label || &quot;&quot;) + &#39;\&#39;,&#39; + v.price + &#39;)&quot;&gt;&#39; + lbl + &#39;₹&#39; + v.price + &#39; + Add&lt;/button&gt;&#39;;<br/>          }<br/>        });<br/>        var img = item.img ? &#39;&lt;img src=&quot;&#39; + item.img + &#39;&quot; class=&quot;item-img&quot; onerror=&quot;this.style.display=\&#39;none\&#39;&quot; /&gt;&#39; : &quot;&quot;;<br/>        var del = isOwnerUnlocked ? &#39;&lt;button type=&quot;button&quot; class=&quot;del-btn&quot; onclick=&quot;deleteItem(\&#39;&#39; + esc(catId) + &#39;\&#39;,\&#39;&#39; + esc(item.name) + &#39;\&#39;)&quot;&gt;Delete&lt;/button&gt;&#39; : &quot;&quot;;<br/>        row.innerHTML = &#39;&lt;div class=&quot;item-left&quot;&gt;&#39; + img + &#39;&lt;div class=&quot;drawer-item-info&quot;&gt;&lt;h4&gt;&#39; + item.name + &#39;&lt;/h4&gt;&lt;p&gt;&#39; + (item.desc || &quot;&quot;) + &#39;&lt;/p&gt;&#39; + del + &#39;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;drawer-item-variants&quot;&gt;&#39; + vHtml + &#39;&lt;/div&gt;&#39;;<br/>        list.appendChild(row);<br/>      });<br/>    }<br/><br/>    function addToCart(n, l, p) { var k = n + &quot;__&quot; + l; cart[k] ? cart[k].qty++ : cart[k] = { name: n, label: l, price: p, qty: 1 }; updateCartUI(); refreshCurrentView(); }<br/>    function changeQty(k, d) { if (!cart[k]) return; cart[k].qty += d; if (cart[k].qty &lt;= 0) delete cart[k]; updateCartUI(); refreshCurrentView(); }<br/><br/>    function updateCartUI() {<br/>      var ks = Object.keys(cart), tq = 0, tp = 0, pts = [];<br/>      ks.forEach(function(k) { var i = cart[k]; tq += i.qty; tp += i.qty * i.price; pts.push(i.name + (i.label ? &quot; (&quot; + i.label + &quot;)&quot; : &quot;&quot;) + &quot; ×&quot; + i.qty); });<br/>      document.getElementById(&quot;cartTotalAmt&quot;).innerText = &quot;₹&quot; + tp;<br/>      document.getElementById(&quot;cartCountBadge&quot;).innerText = tq + (tq === 1 ? &quot; Item&quot; : &quot; Items&quot;);<br/>      document.getElementById(&quot;cartSummaryText&quot;).innerText = tq &gt; 0 ? pts.join(&quot;, &quot;) : &quot;Cart is empty. Tap + Add on any item!&quot;;<br/>    }<br/><br/>    function filterBySearch(q) {<br/>      var m = [];<br/>      MENU_DATA.forEach(function(cat) {<br/>        cat.items.forEach(function(it) {<br/>          if (it.name.toLowerCase().indexOf(q) !== -1 || (it.desc &amp;&amp; it.desc.toLowerCase().indexOf(q) !== -1) || cat.name.toLowerCase().indexOf(q) !== -1)<br/>            m.push({ name: it.name, desc: it.desc, img: it.img, variants: it.variants, _catId: cat.id });<br/>        });<br/>      });<br/>      renderItemsIntoDrawer(m);<br/>    }<br/><br/>    document.getElementById(&quot;searchInput&quot;).addEventListener(&quot;input&quot;, function(e) {<br/>      var q = e.target.value.trim().toLowerCase(); q ? filterBySearch(q) : refreshCurrentView();<br/>    });<br/><br/>    function confirmOrderToTelegram() {<br/>      // Double-click / 5-second duplicate guard<br/>      if (isSendingOrder || (Date.now() - lastOrderTime &lt; 5000)) return;<br/>      var ks = Object.keys(cart);<br/>      if (!ks.length) { showToast(&quot;Pehle koi item add karein!&quot;, true); return; }<br/>      var name = document.getElementById(&quot;custName&quot;).value.trim();<br/>      var phone = document.getElementById(&quot;custPhone&quot;).value.trim();<br/>      if (!name || !/^\d{10}$/.test(phone)) { showToast(&quot;Naam aur 10-digit mobile number bharein!&quot;, true); return; }<br/><br/>      var total = 0, lines = [];<br/>      ks.forEach(function(k) {<br/>        var i = cart[k], sub = i.qty * i.price; total += sub;<br/>        lines.push(&quot;• &quot; + i.name + (i.label ? &quot; (&quot; + i.label + &quot;)&quot; : &quot;&quot;) + &quot; x&quot; + i.qty + &quot; = ₹&quot; + sub);<br/>      });<br/><br/>      var now = new Date().toLocaleString(&quot;en-IN&quot;, { timeZone: &quot;Asia/Kolkata&quot;, hour12: true });<br/>      var msg = &quot;🍕 *NEW ORDER - The Pizza House*\n🕒 &quot; + now + &quot;\n\n👤 *Name:* &quot; + name + &quot;\n📞 *Phone:* &quot; + phone + &quot;\n\n📋 *Items:*\n&quot; + lines.join(&quot;\n&quot;) + &quot;\n\n💰 *Total Bill:* ₹&quot; + total + &quot;\n\n━━━━━━━━━━━━━━\n\n&quot;;<br/><br/>      var btn = document.getElementById(&quot;confirmOrderBtn&quot;), lbl = document.getElementById(&quot;confirmBtnLabel&quot;);<br/>      isSendingOrder = true; lastOrderTime = Date.now(); btn.disabled = true; lbl.innerText = &quot;Sending Order...&quot;;<br/><br/>      var done = function() {<br/>        cart = {}; updateCartUI(); refreshCurrentView();<br/>        document.getElementById(&quot;custName&quot;).value = &quot;&quot;; document.getElementById(&quot;custPhone&quot;).value = &quot;&quot;;<br/>        isSendingOrder = false; btn.disabled = false; lbl.innerText = &quot;Confirm Order&quot;;<br/>        showToast(&quot;Order Confirmed! Dhanyawad.&quot;);<br/>      };<br/><br/>      if (TELEGRAM_BOT_TOKEN !== &quot;YOUR_BOT_TOKEN_HERE&quot; &amp;&amp; TELEGRAM_CHAT_ID !== &quot;YOUR_CHAT_ID_HERE&quot;) {<br/>        fetch(&quot;https://api.telegram.org/bot&quot; + TELEGRAM_BOT_TOKEN + &quot;/sendMessage&quot;, {<br/>          method: &quot;POST&quot;, headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },<br/>          body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: msg, parse_mode: &quot;Markdown&quot; })<br/>        }).then(function(r) {<br/>          if (!r.ok) throw new Error(&quot;fail&quot;);<br/>          if (GOOGLE_SHEET_WEBHOOK_URL) {<br/>            fetch(GOOGLE_SHEET_WEBHOOK_URL, { method: &quot;POST&quot;, mode: &quot;no-cors&quot;, headers: { &quot;Content-Type&quot;: &quot;application/json&quot; }, body: JSON.stringify({ time: now, name: name, phone: phone, items: lines.join(&quot;, &quot;), total: total }) }).catch(function(){});<br/>          }<br/>          done();<br/>        }).catch(function() {<br/>          isSendingOrder = false; btn.disabled = false; lbl.innerText = &quot;Confirm Order&quot;;<br/>          showToast(&quot;Order error! Dobara try karein.&quot;, true);<br/>        });<br/>      } else { done(); }<br/>    }<br/><br/>    function showToast(m, err) {<br/>      var t = document.getElementById(&quot;toastMsg&quot;);<br/>      t.innerText = m; t.style.background = err ? &quot;#b71c1c&quot; : &quot;#2e7d32&quot;; t.style.display = &quot;block&quot;;<br/>      clearTimeout(window._tt); window._tt = setTimeout(function(){ t.style.display = &quot;none&quot;; }, 2600);<br/>    }<br/><br/>    openAllMenu();<br/>  &lt;/script&gt;<br/>&lt;/body&gt;<br/>&lt;/html&gt;<br/></body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Pizza House - Order Online</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #fdf5f3; color: #2d1b19; padding-bottom: 165px; -webkit-tap-highlight-color: transparent; }
+    .header { background: linear-gradient(135deg, #c62828, #e53935); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(198,40,40,0.25); }
+    .header h1 { font-size: 19px; font-weight: 800; }
+    .header p { font-size: 11px; opacity: 0.92; margin-top: 2px; }
+    .owner-btn { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.6); padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    #adminPanel { display: none; background: #fff; margin: 14px; padding: 16px; border-radius: 14px; border: 2px dashed #d32f2f; }
+    #adminPanel h3 { font-size: 15px; color: #c62828; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .admin-grid { display: grid; gap: 8px; }
+    .admin-grid input { width: 100%; padding: 9px 12px; border: 1px solid #d5c5c3; border-radius: 8px; font-size: 13px; }
+    .admin-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-save { flex: 1; background: #2e7d32; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-logout { background: #455a64; color: #fff; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .btn-reset { background: #fff; color: #c62828; border: 1px solid #c62828; padding: 8px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; margin-top: 8px; width: 100%; }
+    .search-box { padding: 12px 14px 4px; }
+    .search-box input { width: 100%; padding: 10px 16px; border-radius: 24px; border: 1px solid #e0cfcc; font-size: 14px; outline: none; background: #fff; }
+    .section-title { padding: 12px 14px 6px; display: flex; justify-content: space-between; align-items: center; }
+    .section-title h2 { font-size: 16px; font-weight: 800; }
+    .section-title span { font-size: 11px; color: #c62828; font-weight: 600; }
+    .category-strip { display: flex; gap: 10px; overflow-x: auto; padding: 6px 14px 12px; scrollbar-width: none; }
+    .category-strip::-webkit-scrollbar { display: none; }
+    .cat-card { min-width: 78px; background: #fff; border: 1.5px solid #eee; border-radius: 14px; padding: 10px 6px; text-align: center; cursor: pointer; flex-shrink: 0; }
+    .cat-card.active { border-color: #d32f2f; background: #ffebee; }
+    .cat-card .emoji { font-size: 24px; display: block; margin-bottom: 4px; }
+    .cat-card .name { font-size: 12px; font-weight: 700; color: #333; white-space: nowrap; }
+    .menu-wrapper { background: #fff; margin: 4px 14px 16px; border-radius: 16px; border: 1px solid #f0dedb; padding: 12px; }
+    .menu-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #f2f2f2; margin-bottom: 6px; }
+    .menu-header h3 { font-size: 15px; color: #b71c1c; font-weight: 800; }
+    .show-all-btn { background: #f5f5f5; color: #333; border: none; padding: 5px 12px; border-radius: 16px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .drawer-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid #f4f4f4; }
+    .drawer-item:last-child { border-bottom: none; }
+    .item-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .item-img { width: 54px; height: 54px; border-radius: 10px; object-fit: cover; border: 1px solid #eee; flex-shrink: 0; }
+    .drawer-item-info h4 { font-size: 14px; font-weight: 700; color: #222; }
+    .drawer-item-info p { font-size: 11.5px; color: #777; margin-top: 2px; line-height: 1.3; }
+    .drawer-item-variants { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+    .variant-pill { border: 1.5px solid #d32f2f; color: #d32f2f; background: #fff; padding: 6px 12px; border-radius: 20px; font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .qty-pill { display: inline-flex; align-items: center; gap: 6px; background: #d32f2f; color: #fff; padding: 4px 8px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .qty-pill button { background: #fff; color: #d32f2f; border: none; border-radius: 50%; width: 22px; height: 22px; font-weight: 900; font-size: 15px; cursor: pointer; line-height: 1; }
+    .del-btn { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; margin-top: 4px; }
+    .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 2px solid #f0dedb; padding: 10px 14px 12px; box-shadow: 0 -4px 16px rgba(0,0,0,0.08); z-index: 200; }
+    .cart-summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12px; }
+    .cart-summary-text { color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; font-weight: 600; }
+    .cart-summary strong { color: #b71c1c; background: #ffebee; padding: 2px 8px; border-radius: 12px; font-size: 11px; }
+    .cart-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .cart-inputs input { width: 100%; padding: 9px 12px; border: 1px solid #ddd; border-radius: 18px; font-size: 12px; outline: none; }
+    .confirm-btn { width: 100%; background: #d32f2f; color: #fff; border: none; padding: 12px 16px; border-radius: 12px; font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .confirm-btn:disabled { background: #888; cursor: not-allowed; }
+    #toastMsg { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); background: #2e7d32; color: #fff; padding: 9px 18px; border-radius: 22px; font-size: 13px; font-weight: 600; display: none; z-index: 999; max-width: 90%; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div><h1>The Pizza House</h1><p>Dohari • Jamalpur • Baburi</p></div>
+    <button type="button" class="owner-btn" onclick="unlockOwnerMode()">Owner Login</button>
+  </div>
+
+  <div id="adminPanel">
+    <h3><span>Admin Mode: Add Item</span><span style="font-size:11px;color:#2e7d32;">Unlocked</span></h3>
+    <div class="admin-grid">
+      <input type="text" id="newCatName" placeholder="Category (e.g., Ice Cream, Pizza, Burger)" />
+      <input type="text" id="newCatEmoji" placeholder="Emoji (optional, e.g., 🍨)" />
+      <input type="text" id="newItemName" placeholder="Item Name (e.g., Choco Bar)" />
+      <input type="text" id="newItemDesc" placeholder="Description (optional)" />
+      <input type="text" id="newItemLabel" placeholder="Label (optional — Burger/Sandwich ke liye khali)" />
+      <input type="number" id="newItemPrice" placeholder="Price in ₹" />
+      <input type="text" id="newItemImg" placeholder="Google Drive Link ya Photo URL (optional)" />
+    </div>
+    <div class="admin-actions">
+      <button type="button" class="btn-save" onclick="addNewItemFromAdmin()">+ Save Item</button>
+      <button type="button" class="btn-logout" onclick="logoutOwnerMode()">Lock</button>
+    </div>
+    <button type="button" class="btn-reset" onclick="resetMenuToDefault()">Reset Menu to Default</button>
+  </div>
+
+  <div class="search-box"><input type="text" id="searchInput" placeholder="Search pizza, burger, sandwich, lassi..." /></div>
+  <div class="section-title"><h2>Explore Menu</h2><span>Tap category to filter</span></div>
+  <div class="category-strip" id="categoryStrip"></div>
+
+  <div class="menu-wrapper">
+    <div class="menu-header">
+      <h3 id="currentCatTitle">Complete Menu Card (All Items)</h3>
+      <button type="button" class="show-all-btn" onclick="openAllMenu()">Show All</button>
+    </div>
+    <div id="drawerItemsList"></div>
+  </div>
+
+  <div class="cart-bar">
+    <div class="cart-summary">
+      <div class="cart-summary-text" id="cartSummaryText">Cart is empty. Tap + Add on any item!</div>
+      <strong id="cartCountBadge">0 Items</strong>
+    </div>
+    <div class="cart-inputs">
+      <input type="text" id="custName" placeholder="Aapka Naam" />
+      <input type="tel" id="custPhone" placeholder="Mobile Number (10 digit)" maxlength="10" />
+    </div>
+    <button type="button" class="confirm-btn" id="confirmOrderBtn" onclick="confirmOrderToTelegram()">
+      <span id="confirmBtnLabel">Confirm Order</span>
+      <span id="cartTotalAmt">₹0</span>
+    </button>
+  </div>
+  <div id="toastMsg"></div>
+  <script>
+    var OWNER_PASSWORD = "YOUR_PASSWORD_HERE";
+    var TELEGRAM_BOT_TOKEN = "YOUR_BOT_TOKEN_HERE";
+    var TELEGRAM_CHAT_ID = "YOUR_CHAT_ID_HERE";
+    var GOOGLE_SHEET_WEBHOOK_URL = "";
+
+    var DEFAULT_MENU_DATA = [
+      { id: "pizza", name: "Pizza", emoji: "🍕", items: [
+        { name: "Corn Pizza", desc: "Sweet Corn & Mozzarella Cheese", img: "", variants: [{ label: "Regular", price: 130 }] },
+        { name: "Mix Veg Pizza", desc: "Onion, Tomato, Capsicum, Sweet Corn", img: "", variants: [{ label: "Regular", price: 130 }] },
+        { name: "Corn & Paneer Pizza", desc: "Sweet Corn & Fresh Paneer", img: "", variants: [{ label: "Regular", price: 150 }] },
+        { name: "Farmhouse Pizza", desc: "Onion, Tomato, Capsicum, Corn & Paneer", img: "", variants: [{ label: "Regular", price: 150 }] },
+        { name: "Mexican Spicy Pizza", desc: "Onion, Tomato, Capsicum, Corn, Jalapeno & Olives", img: "", variants: [{ label: "Regular", price: 150 }] },
+        { name: "Veggie Supreme (All-in-One) Pizza", desc: "Onion, Tomato, Capsicum, Corn, Jalapeno, Black Olives & Paneer", img: "", variants: [{ label: "Regular", price: 170 }] }
+      ]},
+      { id: "burger", name: "Burger", emoji: "🍔", items: [
+        { name: "Veg Burger", desc: "Crispy patty with fresh veggies & mayo", img: "", variants: [{ label: "", price: 50 }] },
+        { name: "Cheese Burger", desc: "Crispy patty with melted cheese slice", img: "", variants: [{ label: "", price: 70 }] },
+        { name: "Paneer Burger", desc: "Grilled paneer patty with special sauce", img: "", variants: [{ label: "", price: 80 }] }
+      ]},
+      { id: "sandwich", name: "Sandwich", emoji: "🥪", items: [
+        { name: "Veg Grilled Sandwich", desc: "Fresh veggies grilled with butter", img: "", variants: [{ label: "", price: 60 }] },
+        { name: "Paneer Cheese Sandwich", desc: "Paneer & cheese loaded sandwich", img: "", variants: [{ label: "", price: 90 }] }
+      ]},
+      { id: "paneer_rice", name: "Paneer Rice", emoji: "🍚", items: [
+        { name: "Paneer Fried Rice", desc: "Basmati rice tossed with paneer", img: "", variants: [{ label: "Full", price: 120 }] }
+      ]},
+      { id: "lassi", name: "Lassi", emoji: "🥛", items: [
+        { name: "Banarasi Lassi", desc: "Thick creamy kullad lassi", img: "", variants: [{ label: "Full", price: 50 }] }
+      ]}
+    ];
+
+    function loadMenu() {
+      try {
+        var s = localStorage.getItem("tph_menu_v3");
+        if (s) { var p = JSON.parse(s); if (Array.isArray(p) && p.length > 0) return p; }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
+    }
+
+    var MENU_DATA = loadMenu(), cart = {}, activeCategoryId = "all", isOwnerUnlocked = false, isSendingOrder = false, lastOrderTime = 0;
+
+    function convertDriveLink(u) {
+      if (!u) return "";
+      var t = u.trim(), m = t.match(/\/d\/([a-zA-Z0-9_-]+)/) || t.match(/id=([a-zA-Z0-9_-]+)/);
+      return (t.indexOf("drive.google.com") !== -1 && m && m[1]) ? "https://lh3.googleusercontent.com/d/" + m[1] : t;
+    }
+
+    function esc(s) { return String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;"); }
+
+    function unlockOwnerMode() {
+      if (isOwnerUnlocked) { document.getElementById("adminPanel").style.display = "block"; return; }
+      var pass = prompt("Enter Owner Password:");
+      if (pass === OWNER_PASSWORD) {
+        isOwnerUnlocked = true;
+        document.getElementById("adminPanel").style.display = "block";
+        showToast("Admin Mode Unlocked!");
+        refreshCurrentView();
+      } else if (pass !== null) showToast("Galat password!", true);
+    }
+
+    function logoutOwnerMode() {
+      isOwnerUnlocked = false;
+      document.getElementById("adminPanel").style.display = "none";
+      showToast("Admin Mode Locked.");
+      refreshCurrentView();
+    }
+
+    function addNewItemFromAdmin() {
+      var cName = document.getElementById("newCatName").value.trim();
+      var cEmoji = document.getElementById("newCatEmoji").value.trim() || "🍽️";
+      var iName = document.getElementById("newItemName").value.trim();
+      var iDesc = document.getElementById("newItemDesc").value.trim() || "Freshly prepared";
+      var iLabel = document.getElementById("newItemLabel").value.trim();
+      var iPrice = parseFloat(document.getElementById("newItemPrice").value);
+      var iImg = convertDriveLink(document.getElementById("newItemImg").value.trim());
+
+      if (!cName || !iName || isNaN(iPrice) || iPrice <= 0) { showToast("Category, Name aur Price bharein!", true); return; }
+      var cat = MENU_DATA.find(function(c) { return c.name.toLowerCase() === cName.toLowerCase(); });
+      var item = { name: iName, desc: iDesc, img: iImg, variants: [{ label: iLabel, price: iPrice }] };
+      if (cat) cat.items.push(item);
+      else MENU_DATA.push({ id: "cat_" + Date.now(), name: cName, emoji: cEmoji, items: [item] });
+
+      localStorage.setItem("tph_menu_v3", JSON.stringify(MENU_DATA));
+      ["newItemName","newItemDesc","newItemLabel","newItemPrice","newItemImg"].forEach(function(id){ document.getElementById(id).value = ""; });
+      renderCategories(); refreshCurrentView();
+      showToast(iName + " add ho gaya!");
+    }
+
+    function deleteItem(catId, itemName) {
+      if (!isOwnerUnlocked || !confirm(itemName + " delete karein?")) return;
+      for (var i = 0; i < MENU_DATA.length; i++) {
+        if (MENU_DATA[i].id === catId) {
+          MENU_DATA[i].items = MENU_DATA[i].items.filter(function(it){ return it.name !== itemName; });
+          if (MENU_DATA[i].items.length === 0) { MENU_DATA.splice(i, 1); activeCategoryId = "all"; }
+          break;
+        }
+      }
+      localStorage.setItem("tph_menu_v3", JSON.stringify(MENU_DATA));
+      renderCategories(); refreshCurrentView();
+      showToast(itemName + " delete ho gaya.");
+    }
+
+    function resetMenuToDefault() {
+      if (!isOwnerUnlocked || !confirm("Default menu reset karein?")) return;
+      localStorage.removeItem("tph_menu_v3");
+      MENU_DATA = JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
+      activeCategoryId = "all";
+      renderCategories(); openAllMenu();
+      showToast("Menu reset ho gaya!");
+    }
+
+    function renderCategories() {
+      var s = document.getElementById("categoryStrip"); s.innerHTML = "";
+      MENU_DATA.forEach(function(cat) {
+        var d = document.createElement("div");
+        d.className = "cat-card" + (activeCategoryId === cat.id ? " active" : "");
+        d.innerHTML = '<span class="emoji">' + cat.emoji + '</span><span class="name">' + cat.name + '</span>';
+        d.onclick = function() {
+          activeCategoryId = cat.id;
+          document.getElementById("searchInput").value = "";
+          document.getElementById("currentCatTitle").innerText = cat.emoji + " " + cat.name;
+          renderCategories(); renderItemsIntoDrawer(cat.items, cat.id);
+        };
+        s.appendChild(d);
+      });
+    }
+
+    function openAllMenu() {
+      activeCategoryId = "all";
+      document.getElementById("currentCatTitle").innerText = "Complete Menu Card (All Items)";
+      renderCategories();
+      var all = [];
+      MENU_DATA.forEach(function(cat) {
+        cat.items.forEach(function(it) { all.push({ name: it.name, desc: it.desc, img: it.img, variants: it.variants, _catId: cat.id }); });
+      });
+      renderItemsIntoDrawer(all);
+    }
+
+    function refreshCurrentView() {
+      var q = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (q) filterBySearch(q);
+      else if (activeCategoryId === "all") openAllMenu();
+      else {
+        var c = MENU_DATA.find(function(x){ return x.id === activeCategoryId; });
+        if (c) renderItemsIntoDrawer(c.items, c.id); else openAllMenu();
+      }
+    }
+
+    function renderItemsIntoDrawer(items, fallbackCatId) {
+      var list = document.getElementById("drawerItemsList"); list.innerHTML = "";
+      if (!items || !items.length) { list.innerHTML = '<p style="text-align:center;color:#888;padding:20px 0;">Koi item nahi mila.</p>'; return; }
+      items.forEach(function(item) {
+        var catId = item._catId || fallbackCatId, row = document.createElement("div"); row.className = "drawer-item";
+        var vHtml = "";
+        item.variants.forEach(function(v) {
+          var k = item.name + "__" + (v.label || ""), qty = cart[k] ? cart[k].qty : 0, lbl = v.label ? v.label + " " : "";
+          if (qty > 0) {
+            vHtml += '<div class="qty-pill"><span>' + lbl + '₹' + v.price + '</span><button type="button" onclick="changeQty(\'' + esc(k) + '\',-1)">-</button><span>' + qty + '</span><button type="button" onclick="changeQty(\'' + esc(k) + '\',1)">+</button></div>';
+          } else {
+            vHtml += '<button type="button" class="variant-pill" onclick="addToCart(\'' + esc(item.name) + '\',\'' + esc(v.label || "") + '\',' + v.price + ')">' + lbl + '₹' + v.price + ' + Add</button>';
+          }
+        });
+        var img = item.img ? '<img src="' + item.img + '" class="item-img" onerror="this.style.display=\'none\'" />' : "";
+        var del = isOwnerUnlocked ? '<button type="button" class="del-btn" onclick="deleteItem(\'' + esc(catId) + '\',\'' + esc(item.name) + '\')">Delete</button>' : "";
+        row.innerHTML = '<div class="item-left">' + img + '<div class="drawer-item-info"><h4>' + item.name + '</h4><p>' + (item.desc || "") + '</p>' + del + '</div></div><div class="drawer-item-variants">' + vHtml + '</div>';
+        list.appendChild(row);
+      });
+    }
+
+    function addToCart(n, l, p) { var k = n + "__" + l; cart[k] ? cart[k].qty++ : cart[k] = { name: n, label: l, price: p, qty: 1 }; updateCartUI(); refreshCurrentView(); }
+    function changeQty(k, d) { if (!cart[k]) return; cart[k].qty += d; if (cart[k].qty <= 0) delete cart[k]; updateCartUI(); refreshCurrentView(); }
+
+    function updateCartUI() {
+      var ks = Object.keys(cart), tq = 0, tp = 0, pts = [];
+      ks.forEach(function(k) { var i = cart[k]; tq += i.qty; tp += i.qty * i.price; pts.push(i.name + (i.label ? " (" + i.label + ")" : "") + " ×" + i.qty); });
+      document.getElementById("cartTotalAmt").innerText = "₹" + tp;
+      document.getElementById("cartCountBadge").innerText = tq + (tq === 1 ? " Item" : " Items");
+      document.getElementById("cartSummaryText").innerText = tq > 0 ? pts.join(", ") : "Cart is empty. Tap + Add on any item!";
+    }
+
+    function filterBySearch(q) {
+      var m = [];
+      MENU_DATA.forEach(function(cat) {
+        cat.items.forEach(function(it) {
+          if (it.name.toLowerCase().indexOf(q) !== -1 || (it.desc && it.desc.toLowerCase().indexOf(q) !== -1) || cat.name.toLowerCase().indexOf(q) !== -1)
+            m.push({ name: it.name, desc: it.desc, img: it.img, variants: it.variants, _catId: cat.id });
+        });
+      });
+      renderItemsIntoDrawer(m);
+    }
+
+    document.getElementById("searchInput").addEventListener("input", function(e) {
+      var q = e.target.value.trim().toLowerCase(); q ? filterBySearch(q) : refreshCurrentView();
+    });
+
+    function confirmOrderToTelegram() {
+      if (isSendingOrder || (Date.now() - lastOrderTime < 5000)) return;
+      var ks = Object.keys(cart);
+      if (!ks.length) { showToast("Pehle koi item add karein!", true); return; }
+      var name = document.getElementById("custName").value.trim();
+      var phone = document.getElementById("custPhone").value.trim();
+      if (!name || !/^\d{10}$/.test(phone)) { showToast("Naam aur 10-digit mobile number bharein!", true); return; }
+
+      var total = 0, lines = [];
+      ks.forEach(function(k) {
+        var i = cart[k], sub = i.qty * i.price; total += sub;
+        lines.push("• " + i.name + (i.label ? " (" + i.label + ")" : "") + " x" + i.qty + " = ₹" + sub);
+      });
+
+      var now = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", hour12: true });
+      var msg = "🍕 *NEW ORDER - The Pizza House*\n🕒 " + now + "\n\n👤 *Name:* " + name + "\n📞 *Phone:* " + phone + "\n\n📋 *Items:*\n" + lines.join("\n") + "\n\n💰 *Total Bill:* ₹" + total + "\n\n━━━━━━━━━━━━━━\n\n";
+
+      var btn = document.getElementById("confirmOrderBtn"), lbl = document.getElementById("confirmBtnLabel");
+      isSendingOrder = true; lastOrderTime = Date.now(); btn.disabled = true; lbl.innerText = "Sending Order...";
+
+      var done = function() {
+        cart = {}; updateCartUI(); refreshCurrentView();
+        document.getElementById("custName").value = ""; document.getElementById("custPhone").value = "";
+        isSendingOrder = false; btn.disabled = false; lbl.innerText = "Confirm Order";
+        showToast("Order Confirmed! Dhanyawad.");
+      };
+
+      if (TELEGRAM_BOT_TOKEN !== "YOUR_BOT_TOKEN_HERE" && TELEGRAM_CHAT_ID !== "YOUR_CHAT_ID_HERE") {
+        fetch("https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: msg, parse_mode: "Markdown" })
+        }).then(function(r) {
+          if (!r.ok) throw new Error("fail");
+          if (GOOGLE_SHEET_WEBHOOK_URL) {
+            fetch(GOOGLE_SHEET_WEBHOOK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ time: now, name: name, phone: phone, items: lines.join(", "), total: total }) }).catch(function(){});
+          }
+          done();
+        }).catch(function() {
+          isSendingOrder = false; btn.disabled = false; lbl.innerText = "Confirm Order";
+          showToast("Order error! Dobara try karein.", true);
+        });
+      } else { done(); }
+    }
+
+    function showToast(m, err) {
+      var t = document.getElementById("toastMsg");
+      t.innerText = m; t.style.background = err ? "#b71c1c" : "#2e7d32"; t.style.display = "block";
+      clearTimeout(window._tt); window._tt = setTimeout(function(){ t.style.display = "none"; }, 2600);
+    }
+
+    openAllMenu();
+  </script>
+</body>
 </html>
